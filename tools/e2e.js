@@ -8,6 +8,8 @@ const BASE = process.argv[2] || "http://127.0.0.1:8791";
 const CHROME = process.argv[3] || "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const PROFILE = process.argv[4];
 const PORT = 9333;
+const PREFIX = new URL(BASE).pathname.replace(/\/$/, ""); // e.g. "/calyra-health-site" on GitHub Pages
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(new URL(BASE).hostname);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let passed = 0;
 const ok = (cond, msg) => { if (!cond) throw new Error("FAIL: " + msg); passed++; console.log("  ✓ " + msg); };
@@ -33,7 +35,7 @@ const ok = (cond, msg) => { if (!cond) throw new Error("FAIL: " + msg); passed++
   async function go(url) {
     const [p, h] = url.split("#");
     let here = ""; try { here = await ev("return location.pathname"); } catch (e) {}
-    if (h !== undefined && here === "/" + p) { await ev(`location.hash = ${JSON.stringify("#" + h)}`); await sleep(250); return; } // same document: no load event
+    if (h !== undefined && here === PREFIX + "/" + p) { await ev(`location.hash = ${JSON.stringify("#" + h)}`); await sleep(250); return; } // same document: no load event
     const l = loaded(); await send("Page.navigate", { url: BASE + "/" + url }); await l; await sleep(150);
   }
   async function ev(expr) {
@@ -43,7 +45,7 @@ const ok = (cond, msg) => { if (!cond) throw new Error("FAIL: " + msg); passed++
   }
   const url = () => ev("return location.pathname + location.search");
   async function waitFor(expr, ms = 4000) { const t = Date.now(); while (Date.now() - t < ms) { if (await ev(`try{return !!(${expr})}catch(e){return false}`)) return true; await sleep(100); } throw new Error("timeout waiting for " + expr); }
-  async function waitNav(pathPart, ms = 5000) { const t = Date.now(); while (Date.now() - t < ms) { try { if ((await url()).startsWith("/" + pathPart) && (await ev("return document.readyState")) === "complete") { await sleep(200); return; } } catch (e) {} await sleep(150); } throw new Error("timeout waiting for navigation to " + pathPart + " (at " + (await url()) + ")"); }
+  async function waitNav(pathPart, ms = 5000) { const t = Date.now(); while (Date.now() - t < ms) { try { if ((await url()).startsWith(PREFIX + "/" + pathPart) && (await ev("return document.readyState")) === "complete") { await sleep(200); return; } } catch (e) {} await sleep(150); } throw new Error("timeout waiting for navigation to " + pathPart + " (at " + (await url()) + ")"); }
   const noErrors = (where) => { ok(errors.length === 0, `no JS errors on ${where}${errors.length ? ": " + errors.join(" | ") : ""}`); errors.length = 0; };
 
   /* in-page quiz driver: answers the current step, then submits */
@@ -202,8 +204,10 @@ const ok = (cond, msg) => { if (!cond) throw new Error("FAIL: " + msg); passed++
     ok(await ev(`return document.body.textContent.includes("Skin Care assessment is complete")`), "unpaid skin assessment prompts plan choice");
     await go("account/index.html#orders");
     ok((await ev(`return document.querySelectorAll(".order").length`)) === 2, "2 orders listed");
-    await ev(`document.querySelector("[data-advance]").click()`); await sleep(200);
-    ok((await ev(`return document.querySelector(".order .pill").textContent`)) === "Prescribed", "simulate next step moves order to Prescribed");
+    if (LOCAL) {
+      await ev(`document.querySelector("[data-advance]").click()`); await sleep(200);
+      ok((await ev(`return document.querySelector(".order .pill").textContent`)) === "Prescribed", "simulate next step moves order to Prescribed");
+    } else ok(await ev(`return !document.querySelector("[data-advance]")`), "preview-only 'simulate next step' is hidden on the live domain");
     await go("account/index.html#messages");
     await ev(`document.getElementById("msg-text").value="Is nausea normal in week one?"; document.getElementById("f-msg").requestSubmit()`);
     await waitFor(`[...document.querySelectorAll(".msg.me")].some(m=>m.textContent.includes("nausea normal"))`);
@@ -287,7 +291,8 @@ const ok = (cond, msg) => { if (!cond) throw new Error("FAIL: " + msg); passed++
     await ev(`const q=document.getElementById("faq-q"); q.value="nitroglycerin"; q.dispatchEvent(new Event("input"))`);
     ok((await ev(`return [...document.querySelectorAll("#faq-app details")].filter(d=>!d.hidden).length`)) === 1, "FAQ search narrows to 1 answer");
     await go("reviews.html");
-    ok((await ev(`return document.querySelectorAll(".r-card").length`)) === 4, "reviews page shows 4 SAMPLE cards in preview");
+    if (LOCAL) ok((await ev(`return document.querySelectorAll(".r-card").length`)) === 4, "reviews page shows 4 SAMPLE cards in local preview");
+    else ok(await ev(`return document.querySelectorAll(".r-card").length === 0 && !document.querySelector(".t-empty").hidden`), "live domain hides SAMPLE reviews and shows the empty state");
     noErrors("tools");
 
     /* ---------- 10. delete account ---------- */
