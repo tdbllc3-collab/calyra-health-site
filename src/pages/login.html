@@ -1,0 +1,14 @@
+<!--@ {"title":"Log In","description":"Log in to your Calyra patient portal.","noSitemap":true,"scripts":["forms.js"]} -->
+<section class="auth">
+  <div class="auth-card">
+    <h1>Welcome back</h1>
+    <p class="sub">Log in to see your orders, messages and check-ins.</p>
+    <form class="form" id="f-login-page" novalidate>
+      <div class="field"><label for="l-email">Email</label><input class="input" id="l-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="l-pw">Password</label><div class="pw-wrap"><input class="input" id="l-pw" name="password" type="password" autocomplete="current-password" required><button type="button" class="pw-toggle">Show</button></div></div>
+      <p style="margin:-4px 0 0;font-size:14px"><a class="link" href="{{root}}forgot-password.html">Forgot your password?</a></p>
+      <button class="btn btn-primary btn-lg" type="submit" style="width:100%">Log in</button>
+    </form>
+    <p class="alt">New here? <a href="{{root}}signup.html">Create an account</a> or <a href="{{root}}quiz.html">start an assessment</a>.</p>
+  </div>
+</section>

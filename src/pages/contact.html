@@ -1,0 +1,32 @@
+<!--@ {"title":"Contact Us","description":"Contact Calyra Health support about your account, orders, billing or our services.","nav":"contact","crumbs":[["Contact","contact.html"]],"scripts":["forms.js"]} -->
+<section class="page-hero solo" style="padding-bottom:30px">
+  <div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h1>How can we <span class="hl">help?</span></h1>
+    <p class="lede">Questions about our services, your account, an order or billing. We reply by email.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:10px">
+  <div class="wrap contact-grid">
+    <div class="card white">
+      <form class="form" id="f-contact" novalidate>
+        <div class="row-2">
+          <div class="field"><label for="c-name">Name</label><input class="input" id="c-name" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="c-email">Email</label><input class="input" id="c-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="c-topic">Topic</label>
+          <select class="select" id="c-topic" name="topic"><option>General question</option><option>My order or delivery</option><option>Billing or refunds</option><option>My account</option><option>Partnerships or press</option></select></div>
+        <div class="field"><label for="c-msg">Message</label><textarea class="textarea" id="c-msg" name="message" required></textarea>
+          <span class="hint">Please don't include medical details here. Existing patients can message their care team securely from their account.</span></div>
+        <div><button class="btn btn-primary btn-lg" type="submit">Send message <span class="arrow">→</span></button></div>
+      </form>
+      <div class="form-ok" id="contact-ok" hidden><h3>Message sent</h3><p>Thanks for getting in touch. Your reference is <b data-ref></b>. We'll reply by email.</p><p class="fine">Preview build: messages are stored in this browser until the helpdesk is connected.</p></div>
+    </div>
+    <div style="display:grid;gap:16px">
+      <div class="photo-frame short">{{photo name="support" alt="Member of the support team wearing a headset, smiling as she types a reply" sizes="(max-width:1020px) 100vw, 40vw"}}</div>
+      <div class="card"><h3>Patients</h3><p>For questions about your treatment, side effects or dose, message your care team.</p><a class="more" href="{{root}}account/index.html#messages">Open messages →</a></div>
+      <div class="card"><h3>Reach us</h3><p><b>Email:</b> <span class="placeholder" data-contact="supportEmail">support email</span><br><b>Phone:</b> <span class="placeholder" data-contact="supportPhone">support phone</span><br><b>Address:</b> <span class="placeholder" data-contact="address">business address</span></p></div>
+      <div class="notice red"><b>Medical emergency?</b> Call 911 or go to your nearest emergency room. Don't use this form or messaging for emergencies.</div>
+    </div>
+  </div>
+</section>

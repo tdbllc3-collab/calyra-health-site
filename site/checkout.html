@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Calyra Health</title>
+<meta name="robots" content="noindex, nofollow"><!-- PREVIEW: remove at launch -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f4c5c'/%3E%3Cpath d='M21 10.5a7 7 0 1 0 0 11' stroke='%23fff' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/funnel.css">
+</head>
+<body class="funnel">
+<header class="funnel-top">
+  <div class="funnel-bar">
+    
+    <a href="index.html" class="logo"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f4c5c"/><path d="M21 10.5a7 7 0 1 0 0 11" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>CALYRA</a>
+    <span class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Private &amp; secure</span></span>
+  </div>
+  
+</header>
+<main class="plan-wrap">
+  <div class="plan-hello"><h1 class="q-title">Checkout</h1><p class="q-sub">Three quick steps. You won't be charged if a clinician decides treatment isn't right for you.</p></div>
+  <div class="plan-grid">
+    <div>
+      <!-- 1 account -->
+      <section class="plan-block" id="acct-block">
+        <h2>1. Your account</h2>
+        <div id="acct-done" hidden><p class="notice green">Signed in as <b id="acct-email"></b>. <a href="#" id="acct-switch" style="color:inherit">Not you?</a></p></div>
+        <div id="acct-forms">
+          <div class="seg" role="group" aria-label="Account" style="margin-bottom:20px"><button type="button" data-mode="signup" aria-pressed="true">Create account</button><button type="button" data-mode="login" aria-pressed="false">I have an account</button></div>
+          <form class="form" id="f-signup" novalidate>
+            <div class="row-2">
+              <div class="field"><label for="su-first">First name</label><input class="input" id="su-first" name="first" autocomplete="given-name" required></div>
+              <div class="field"><label for="su-last">Last name</label><input class="input" id="su-last" name="last" autocomplete="family-name" required></div>
+            </div>
+            <div class="field"><label for="su-email">Email</label><input class="input" id="su-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="su-pw">Create a password</label><div class="pw-wrap"><input class="input" id="su-pw" name="password" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="pw-toggle">Show</button></div><span class="hint">At least 8 characters, with a letter and a number.</span></div>
+            <div><button class="btn btn-primary" type="submit">Create account &amp; continue</button></div>
+          </form>
+          <form class="form" id="f-login" novalidate hidden>
+            <div class="field"><label for="li-email">Email</label><input class="input" id="li-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="field"><label for="li-pw">Password</label><div class="pw-wrap"><input class="input" id="li-pw" name="password" type="password" autocomplete="current-password" required><button type="button" class="pw-toggle">Show</button></div></div>
+            <div><button class="btn btn-primary" type="submit">Log in &amp; continue</button> <a class="link" href="forgot-password.html" style="margin-left:12px;color:var(--green);font-weight:700">Forgot password?</a></div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 2 shipping -->
+      <section class="plan-block locked" id="ship-block">
+        <h2>2. Shipping address</h2>
+        <form class="form" id="f-ship" novalidate>
+          <div class="field"><label for="sh-line1">Street address</label><input class="input" id="sh-line1" name="line1" autocomplete="address-line1" required></div>
+          <div class="field"><label for="sh-line2">Apartment, suite, etc. <span class="muted" style="font-weight:500">(optional)</span></label><input class="input" id="sh-line2" name="line2" autocomplete="address-line2"></div>
+          <div class="row-3">
+            <div class="field full"><label for="sh-city">City</label><input class="input" id="sh-city" name="city" autocomplete="address-level2" required></div>
+            <div class="field"><label for="sh-state">State</label><input class="input" id="sh-state" name="state" readonly aria-describedby="sh-state-hint"></div>
+            <div class="field"><label for="sh-zip">ZIP</label><input class="input" id="sh-zip" name="zip" inputmode="numeric" autocomplete="postal-code" required></div>
+          </div>
+          <p class="hint fine" id="sh-state-hint" style="margin:0">Your state comes from your assessment, because your clinician must be licensed there. To change it, retake the assessment.</p>
+          <div class="field"><label for="sh-phone">Phone for delivery updates</label><input class="input" id="sh-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        </form>
+      </section>
+
+      <!-- 3 review -->
+      <section class="plan-block locked" id="pay-block">
+        <h2>3. Consent &amp; payment</h2>
+        <form class="form" id="f-pay" novalidate>
+          <label class="check-row"><input type="checkbox" name="terms"> I agree to the <a href="legal/terms.html" target="_blank">Terms</a> and <a href="legal/privacy.html" target="_blank">Privacy Policy</a>.</label>
+          <label class="check-row"><input type="checkbox" name="telehealth"> I consent to receive care by telehealth (<a href="legal/telehealth-consent.html" target="_blank">Telehealth Consent</a>) and confirm my assessment answers are true.</label>
+          <label class="check-row"><input type="checkbox" name="renewal"> I understand my plan <b>renews automatically</b> every <span data-cart-months>–</span> at <span data-cart-total>–</span> until I cancel, which I can do any time in my account. See the <a href="legal/refund-policy.html" target="_blank">refund policy</a>.</label>
+          <div class="notice" id="pay-preview"><b>Preview build:</b> at launch, this button opens Stripe's secure checkout to take payment. In this preview, the order is placed without payment so you can try the rest of the journey. No card details are collected on this page.</div>
+          <div><button class="btn btn-green btn-lg" type="submit" id="place">Place order <span class="arrow">→</span></button></div>
+        </form>
+      </section>
+    </div>
+
+    <aside class="plan-block summary" aria-label="Order summary">
+      <h2>Order summary</h2>
+      <div class="sum-row"><span>Category</span><b id="c-cat">–</b></div>
+      <div class="sum-row"><span>Treatment</span><b id="c-med">–</b></div>
+      <div class="sum-row"><span>Plan</span><b id="c-term">–</b></div>
+      <div class="sum-row"><span>Monthly rate</span><b id="c-rate">–</b></div>
+      <div class="sum-row"><span>Shipping</span><b>Free</b></div>
+      <div class="sum-total"><span>Due today</span><b id="c-total">–</b></div>
+      <p class="fine"><a href="#" id="c-change" style="color:var(--green);font-weight:700">Change plan</a></p>
+      <p class="fine">Refunded in full if a clinician decides treatment isn't appropriate for you.</p>
+    </aside>
+  </div>
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/checkout.js"></script>
+</body>
+</html>

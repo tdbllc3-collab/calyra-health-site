@@ -1,0 +1,41 @@
+<!--@ {"title":"Peptide Therapy (Coming Soon)","description":"Calyra's clinician-prescribed peptide program is coming soon. Join the waitlist to hear when it opens.","nav":"peptides","crumbs":[["Peptides","peptides/index.html"]],"scripts":["forms.js"]} -->
+<section class="page-hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Peptides · coming soon</span>
+      <h1>Peptide care, <span class="hl">done properly</span></h1>
+      <p class="lede">We're building a peptide program held to the same standard as everything else we offer: prescribed by licensed clinicians, dispensed by compliant US pharmacies, and honest about what the evidence does and doesn't show.</p>
+      <form class="form" id="waitlist" style="max-width:520px" novalidate>
+        <div class="row-2">
+          <div class="field"><label for="wl-name">First name</label><input class="input" id="wl-name" name="name" autocomplete="given-name" required></div>
+          <div class="field"><label for="wl-email">Email</label><input class="input" id="wl-email" name="email" type="email" autocomplete="email" required></div>
+        </div>
+        <div class="field"><label for="wl-int">What are you most interested in? <span class="muted" style="font-weight:500">(optional)</span></label>
+          <select class="select" id="wl-int" name="interest"><option value="">Choose one</option><option>Weight management</option><option>Recovery and healing</option><option>Healthy ageing</option><option>Sleep</option><option>Just curious</option></select></div>
+        <label class="check-row"><input type="checkbox" name="consent" value="yes" required> Email me when peptides launch. I can unsubscribe any time. See our <a href="{{root}}legal/privacy.html">privacy policy</a>.</label>
+        <div><button class="btn btn-primary btn-lg" type="submit">Join the waitlist <span class="arrow">→</span></button></div>
+      </form>
+      <div class="form-ok" id="waitlist-ok" hidden><h3>You're on the list.</h3><p>We'll email <b data-wl-email></b> when the peptide program opens. Nothing else, no spam.</p></div>
+    </div>
+    <div class="art t-sand" aria-hidden="true"><svg viewBox="0 0 200 320"><use href="#vial"/><text x="100" y="167" text-anchor="middle" font-family="DM Sans" font-weight="800" font-size="13" letter-spacing="3" fill="#fff">CALYRA</text><text x="100" y="212" text-anchor="middle" font-family="DM Sans" font-weight="800" font-size="18" fill="#0a3540">PEPTIDES</text><text x="100" y="236" text-anchor="middle" font-family="DM Sans" font-weight="600" font-size="11" fill="#2c6e7a">COMING SOON</text></svg></div>
+  </div>
+</section>
+
+<section class="section sunk">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Our standard</span><h2>Why we're <span class="hl">taking our time</span></h2><p>Many peptides sold online are labelled "for research use only" and aren't approved for people. We won't sell those.</p></div>
+    <div class="grid-3">
+      <div class="card white reveal"><h3>Prescribed, not sold</h3><p>Every peptide will require a review by a licensed clinician, just like our other treatments.</p></div>
+      <div class="card white reveal"><h3>Lawfully dispensed</h3><p>We'll only offer peptides that a licensed US pharmacy can legally prepare and dispense under current FDA rules.</p></div>
+      <div class="card white reveal"><h3>Honest evidence</h3><p>For each option we'll say plainly what's been shown in human trials and what hasn't.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap grid-3">
+    <a class="card link-card" href="{{root}}weight-loss/index.html"><h3>Weight Loss</h3><p>GLP-1 treatment from <span data-price="semaglutide.6">TBD</span>/mo.</p><span style="color:var(--green);font-weight:700;margin-top:16px">Explore →</span></a>
+    <a class="card link-card" href="{{root}}skin-care/index.html"><h3>Skin Care</h3><p>Prescription formulas from <span data-price="anti-aging.6">TBD</span>/mo.</p><span style="color:var(--green);font-weight:700;margin-top:16px">Explore →</span></a>
+    <a class="card link-card" href="{{root}}mens-health/index.html"><h3>Men's Health</h3><p>ED treatment from <span data-price="sildenafil.6">TBD</span>/mo.</p><span style="color:var(--green);font-weight:700;margin-top:16px">Explore →</span></a>
+  </div>
+</section>

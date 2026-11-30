@@ -1,0 +1,35 @@
+<!--@ {"title":"Order Confirmed","layout":"funnel"} -->
+<main class="quiz-wrap" style="max-width:680px">
+  <div class="q-step" id="ok" hidden>
+    <div class="q-dq" style="text-align:left">
+      <div class="icon" style="margin:0 0 20px;background:var(--green-soft);color:var(--green)"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <span class="q-kicker">Order <span id="o-id"></span></span>
+      <h1 class="q-title">You're all set, <span id="o-name"></span>.</h1>
+      <p class="q-sub">Your <b id="o-med"></b> order is in. Here's what happens next.</p>
+    </div>
+    <ol class="tl" style="margin-top:10px">
+      <li><h3>Clinician review</h3><p>A licensed clinician in <span id="o-state"></span> reviews your assessment. They may message you with a question. Review time: <span class="placeholder" data-contact="reviewTime">set with clinical partner</span>.</p></li>
+      <li><h3>Prescription</h3><p>If treatment is right for you, your prescription goes to the pharmacy. If not, you're refunded in full.</p></li>
+      <li><h3>Delivery</h3><p>Your order ships in plain packaging to <span id="o-addr"></span>. You'll get tracking in your portal.</p></li>
+    </ol>
+    <div class="notice" style="margin:8px 0 24px"><b>Preview build:</b> no payment was taken and no data left this browser. In the portal, use “Simulate next step” to see each order status.</div>
+    <a href="account/index.html" class="btn btn-primary btn-lg">Go to my account <span class="arrow">→</span></a>
+    <a href="quiz.html" class="btn btn-ghost btn-lg" style="margin-left:6px">Add another treatment</a>
+  </div>
+  <div class="q-step" id="missing" hidden>
+    <h1 class="q-title">We couldn't find that order.</h1>
+    <p class="q-sub">Log in to see all your orders.</p>
+    <a href="login.html" class="btn btn-primary btn-lg">Log in</a>
+  </div>
+</main>
+<script>
+addEventListener("DOMContentLoaded", function () {
+  const o = API.order(new URLSearchParams(location.search).get("id"));
+  const me = API.me();
+  if (!o || !me) { document.getElementById("missing").hidden = false; return; }
+  const t = (id, v) => (document.getElementById(id).textContent = v);
+  t("o-id", o.id); t("o-name", me.first); t("o-med", o.name); t("o-state", o.address.state);
+  t("o-addr", [o.address.line1, o.address.city, o.address.state + " " + o.address.zip].join(", "));
+  document.getElementById("ok").hidden = false;
+});
+</script>

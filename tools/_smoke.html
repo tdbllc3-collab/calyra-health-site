@@ -1,0 +1,42 @@
+<!doctype html><meta charset="utf-8"><body style="font:14px monospace;padding:16px"><pre id="log"></pre>
+<iframe id="f" style="width:800px;height:600px"></iframe>
+<script>
+const log=(m)=>document.getElementById('log').textContent+=m+'\n';
+const F=document.getElementById('f'); const sleep=(ms)=>new Promise(r=>setTimeout(r,ms));
+const D=()=>F.contentDocument;
+async function load(u){F.src=u;await new Promise(r=>F.onload=r);await sleep(300);}
+const title=()=>D().querySelector('.q-title')?.textContent.trim();
+function pick(name,val){const i=[...D().querySelectorAll(`input[name="${name}"]`)].find(x=>x.value===val);i.checked=true;i.dispatchEvent(new Event('change',{bubbles:true}));}
+function setv(name,val){const i=D().querySelector(`[name="${name}"]`);i.value=val;i.dispatchEvent(new Event(i.tagName==='SELECT'?'change':'input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));}
+async function submit(){D().querySelector('.q-next').click();await sleep(250);}
+async function run(label,bmiW,opts={}){
+  F.contentWindow?.localStorage?.clear?.(); localStorage.clear();
+  await load('quiz.html'); log(`--- ${label}`); log('1 '+title());
+  pick('goal','21–50 lbs'); await sleep(450); log('2 '+title());
+  await submit(); log('  empty-submit errors: '+D().querySelectorAll('.invalid').length);
+  setv('height_ft','5');setv('height_in','6');setv('weight',bmiW);setv('goal_weight',String(bmiW-40)); await submit(); log('3 '+title());
+  await submit(); log('4 '+title());
+  pick('sex',opts.sex||'Female'); setv('dob_m','4');setv('dob_d','12');setv('dob_y',opts.year||'1985'); await submit(); log('5 '+title());
+  if(D().querySelector('.q-dq')) return;
+  if(D().querySelector('input[name="pregnancy"]')){ pick('pregnancy',opts.preg||'None of these'); await submit(); log('6 '+title()); if(D().querySelector('.q-dq')) return;}
+  pick('exclusions','None of these'); await submit(); log('7 '+title());
+  pick('conditions',opts.cond||'None of these'); await submit(); log('8 '+title()); if(D().querySelector('.q-dq')) return;
+  pick('glp_history','Yes, in the past'); await sleep(100); log('  glp_details shown: '+!!D().querySelector('[name="glp_details"]')); setv('glp_details','Sema 0.5mg'); await submit(); log('9 '+title());
+  pick('rx','No'); await sleep(50); pick('allergy','No'); await submit(); log('10 '+title());
+  pick('bp','Under 120/80'); pick('hr','60–100 bpm'); await submit(); log('11 '+title());
+  setv('state','Texas'); await submit(); log('12 '+title());
+  setv('first_name','Test'); setv('last_name','User'); setv('email','bad'); setv('phone','5550100000'); await submit(); log('  bad email blocked: '+!!D().querySelector('.invalid'));
+  setv('email','t@example.com'); pick('consent','yes'); D().querySelector('.q-next').click();
+  await new Promise(r=>F.onload=r); await sleep(500); log('END url='+F.contentWindow.location.pathname.split('/').pop()+' h1='+D().querySelector('h1').textContent.trim());
+  log('  summary: '+D().querySelector('#s-med').textContent+' / '+D().querySelector('#s-term').textContent+' / '+D().querySelector('#s-total').textContent);
+  const t=[...D().querySelectorAll('input[name="term"]')].find(x=>x.value==='6');t.checked=true;t.dispatchEvent(new Event('change',{bubbles:true}));await sleep(50);
+  log('  6mo total: '+D().querySelector('#s-total').textContent);
+}
+(async()=>{
+ await run('happy path BMI 33.9',210);
+ await run('DQ: BMI 24.2 no condition',150); log('  dq text: '+D().querySelector('.q-sub')?.textContent.slice(0,90));
+ await run('DQ: pregnant',210,{preg:'Breastfeeding'});
+ await run('DQ: under 18',210,{year:'2012'});
+ log('DONE');
+})().catch(e=>log('ERR '+e.stack));
+</script>

@@ -1,0 +1,42 @@
+<!--@ {"title":"BMI Calculator & GLP-1 Eligibility","description":"Calculate your body mass index in pounds or kilograms and see whether you're in the range where GLP-1 weight-loss medicine is usually considered.","nav":"weight-loss","crumbs":[["Weight Loss","weight-loss/index.html"],["BMI calculator","bmi-calculator.html"]],"scripts":["tools.js"]} -->
+<section class="page-hero">
+  <div class="wrap" style="align-items:start">
+    <div>
+      <span class="eyebrow">Free tool</span>
+      <h1>BMI calculator</h1>
+      <p class="lede">Body mass index (BMI) compares your weight with your height. It's one of the criteria clinicians use to decide whether GLP-1 weight-loss medicine is appropriate.</p>
+      <div class="card" style="margin-top:8px">
+        <h3>How to read your result</h3>
+        <div class="tbl-wrap" style="margin-top:12px;background:#fff"><table class="tbl" style="min-width:0"><thead><tr><th>BMI</th><th>Category</th></tr></thead><tbody>
+          <tr><td>Below 18.5</td><td>Underweight</td></tr><tr><td>18.5–24.9</td><td>Healthy weight</td></tr><tr><td>25–29.9</td><td>Overweight</td></tr><tr><td>30 and above</td><td>Obesity</td></tr>
+        </tbody></table></div>
+        <p class="fine">Categories from the CDC. BMI doesn't distinguish muscle from fat, and may not reflect health equally across ages, sexes and ethnicities. It's a starting point, not a diagnosis.</p>
+      </div>
+    </div>
+    <form class="bmi-card form" id="bmi-form" novalidate>
+      <div class="unit-row"><b>Your measurements</b>
+        <div class="seg" id="bmi-units" role="group" aria-label="Units"><button type="button" data-unit="us" aria-pressed="true">lb / ft</button><button type="button" data-unit="metric" aria-pressed="false">kg / cm</button></div>
+      </div>
+      <div id="bmi-us">
+        <div class="row-2">
+          <div class="field"><label for="b-ft">Height (ft)</label><input class="input" id="b-ft" name="ft" type="number" inputmode="numeric" min="3" max="8" placeholder="5"></div>
+          <div class="field"><label for="b-in">Height (in)</label><input class="input" id="b-in" name="in" type="number" inputmode="numeric" min="0" max="11" placeholder="7"></div>
+        </div>
+        <div class="field" style="margin-top:14px"><label for="b-lb">Weight (lb)</label><input class="input" id="b-lb" name="lb" type="number" inputmode="decimal" min="60" max="900" placeholder="210"></div>
+      </div>
+      <div id="bmi-metric" hidden>
+        <div class="row-2">
+          <div class="field"><label for="b-cm">Height (cm)</label><input class="input" id="b-cm" name="cm" type="number" inputmode="decimal" min="120" max="250" placeholder="170"></div>
+          <div class="field"><label for="b-kg">Weight (kg)</label><input class="input" id="b-kg" name="kg" type="number" inputmode="decimal" min="27" max="400" placeholder="95"></div>
+        </div>
+      </div>
+      <label class="check-row"><input type="checkbox" name="cond"> I have a weight-related condition (such as high blood pressure, type 2 diabetes, high cholesterol or sleep apnea)</label>
+      <div class="bmi-out" id="bmi-out" hidden aria-live="polite">
+        <div><span class="bmi-num" id="bmi-num">–</span><span class="bmi-cat" id="bmi-cat"></span></div>
+        <div class="gauge"><i id="bmi-gauge"></i></div>
+        <div class="gauge-labels"><span style="left:0">15</span><span style="left:11.7%">18.5</span><span style="left:33.3%">25</span><span style="left:50%">30</span><span style="left:66.7%">35</span><span style="left:100%">45</span></div>
+        <div id="bmi-msg" style="margin-top:20px"></div>
+      </div>
+    </form>
+  </div>
+</section>

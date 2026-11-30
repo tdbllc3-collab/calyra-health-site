@@ -1,0 +1,18 @@
+<!--@ {"title":"Create Account","description":"Create your Calyra account.","noSitemap":true,"scripts":["forms.js"]} -->
+<section class="auth">
+  <div class="auth-card">
+    <h1>Create your account</h1>
+    <p class="sub">One account for every treatment. Your assessments and orders all live here.</p>
+    <form class="form" id="f-signup-page" novalidate>
+      <div class="row-2">
+        <div class="field"><label for="s-first">First name</label><input class="input" id="s-first" name="first" autocomplete="given-name" required></div>
+        <div class="field"><label for="s-last">Last name</label><input class="input" id="s-last" name="last" autocomplete="family-name" required></div>
+      </div>
+      <div class="field"><label for="s-email">Email</label><input class="input" id="s-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="s-pw">Password</label><div class="pw-wrap"><input class="input" id="s-pw" name="password" type="password" autocomplete="new-password" required><button type="button" class="pw-toggle">Show</button></div><span class="hint">At least 8 characters, with a letter and a number.</span></div>
+      <label class="check-row"><input type="checkbox" name="agree"> I agree to the <a href="{{root}}legal/terms.html" target="_blank">Terms</a> and <a href="{{root}}legal/privacy.html" target="_blank">Privacy Policy</a>.</label>
+      <button class="btn btn-primary btn-lg" type="submit" style="width:100%">Create account</button>
+    </form>
+    <p class="alt">Already have an account? <a href="{{root}}login.html">Log in</a></p>
+  </div>
+</section>

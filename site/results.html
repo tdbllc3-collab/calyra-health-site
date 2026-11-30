@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choose Your Plan | Calyra Health</title>
+<meta name="robots" content="noindex, nofollow"><!-- PREVIEW: remove at launch -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f4c5c'/%3E%3Cpath d='M21 10.5a7 7 0 1 0 0 11' stroke='%23fff' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/funnel.css">
+</head>
+<body class="funnel">
+<header class="funnel-top">
+  <div class="funnel-bar">
+    
+    <a href="index.html" class="logo"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f4c5c"/><path d="M21 10.5a7 7 0 1 0 0 11" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>CALYRA</a>
+    <span class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Private &amp; secure</span></span>
+  </div>
+  
+</header>
+<main class="plan-wrap" id="plan">
+  <div class="plan-hello">
+    <span class="prescreen">✓ <span id="cat-label">Pre-screen</span> pre-screen complete</span>
+    <h1 class="q-title" style="margin-top:18px" id="hello">Your options are ready.</h1>
+    <p class="q-sub" id="hello-sub">Based on your answers, a licensed clinician can review you for treatment. Choose a preference and plan below. Your clinician makes the final prescribing decision, and you're refunded if treatment isn't right for you.</p>
+  </div>
+
+  <div class="plan-grid">
+    <div>
+      <section class="plan-block">
+        <h2>1. Your preference</h2>
+        <div class="med-opts med-3" id="meds"></div>
+        <p class="fine" id="med-fine"></p>
+      </section>
+      <section class="plan-block">
+        <h2>2. Plan length</h2>
+        <div class="term-opts" id="terms"></div>
+        <p class="fine">Multi-month plans are billed upfront for the full term. Orders ship monthly. Cancel any time to stop renewal.</p>
+      </section>
+      <section class="plan-block">
+        <h2>Every plan includes</h2>
+        <ul class="plan-incl" id="incl"></ul>
+      </section>
+    </div>
+
+    <aside class="plan-block summary" aria-label="Order summary">
+      <h2>Summary</h2>
+      <div class="sum-row"><span>Treatment</span><b id="s-med">–</b></div>
+      <div class="sum-row"><span>Plan</span><b id="s-term">–</b></div>
+      <div class="sum-row"><span>Monthly rate</span><b id="s-rate">–</b></div>
+      <div class="sum-row"><span>Shipping</span><b>Free</b></div>
+      <div class="sum-total"><span>Due today</span><b id="s-total">–</b></div>
+      <p class="fine" style="margin-top:6px">Charged only once you confirm. Refunded in full if a clinician decides treatment isn't appropriate.</p>
+      <button class="btn btn-primary btn-lg" style="width:100%;margin-top:18px" id="checkout">Continue to checkout <span class="arrow">→</span></button>
+      <p class="q-note" style="justify-content:center">🔒 Payments processed by Stripe</p>
+    </aside>
+  </div>
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/plan.js"></script>
+</body>
+</html>
