@@ -290,6 +290,12 @@ const ok = (cond, msg) => { if (!cond) throw new Error("FAIL: " + msg); passed++
     await go("pricing.html");
     await ev(`document.querySelector('[data-cat="skin-care"]').click(); document.querySelector('[data-m="1"]').click()`);
     ok((await ev(`return document.querySelector("#p-grid .price").textContent`)) === "$49/mo", "pricing tabs: skin care monthly $49");
+    await go("index.html");
+    await ev(`document.getElementById("ix-t2").click()`);
+    ok((await ev(`return document.querySelector(".ix-panel:not([hidden]) h3").textContent`)) === "Hydroquinone", "ingredient explorer: clicking a tab shows that ingredient");
+    await ev(`document.getElementById("ix-t2").dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowDown",bubbles:true}))`);
+    ok((await ev(`return document.querySelector(".ix-panel:not([hidden]) h3").textContent`)) === "Clindamycin", "ingredient explorer: arrow keys move between ingredients");
+    ok((await ev(`return document.querySelectorAll(".ix-panel:not([hidden])").length`)) === 1, "only one ingredient panel visible at a time");
     await go("skin-care/start.html");
     ok((await ev(`return document.querySelector("#lp-match h3").textContent`)) === "Anti-Aging Formula", "landing page picker starts on fine lines");
     await ev(`document.querySelector('.lp-chips [data-c="redness"]').click()`);

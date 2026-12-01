@@ -880,3 +880,53 @@ h3{font-weight:500}
 @media (max-width:760px){.lp-hero{padding:30px 0 44px}.lp-start{padding:28px 20px}.lp-match-card{padding:24px}.lp-f2{display:none}}
 @media (prefers-reduced-motion:reduce){.lp-copy>*,.lp-float{opacity:1!important}}
 .lp-hero .hero-ctas{justify-content:flex-start}
+
+/* ===== INGREDIENT EXPLORER ===== */
+.ix{display:grid;grid-template-columns:.78fr 1.22fr;gap:22px;align-items:stretch}
+.ix-tabs{display:flex;flex-direction:column;gap:8px}
+.ix-tab{position:relative;display:flex;align-items:center;gap:18px;text-align:left;border:1px solid transparent;background:transparent;border-radius:20px;padding:16px 20px;cursor:pointer;color:var(--ink);transition:background .35s,border-color .35s,transform .35s}
+.ix-tab:hover{background:rgba(255,255,255,.55)}
+.ix-tab[aria-selected="true"]{background:#fff;border-color:var(--line);box-shadow:0 18px 36px -28px rgba(22,34,43,.45);transform:translateX(6px)}
+.ix-tab:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.ix-n{font:italic 400 30px/1 var(--serif);color:#c9bba9;min-width:44px;transition:color .35s}
+.ix-tab[aria-selected="true"] .ix-n{color:var(--accent)}
+.ix-txt b{display:block;font:500 23px/1.1 var(--serif);letter-spacing:-.01em}
+.ix-txt small{display:block;margin-top:4px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ix-bar{position:absolute;left:20px;right:20px;bottom:8px;height:2px;border-radius:2px;background:transparent;overflow:hidden}
+.ix-tab[aria-selected="true"] .ix-bar{background:var(--line)}
+.ix-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--accent))}
+.ix.playing .ix-tab[aria-selected="true"] .ix-bar i{animation:ixfill 6s linear forwards}
+@keyframes ixfill{to{width:100%}}
+.ix-panels{position:relative;min-height:470px}
+.ix-panel{position:relative;height:100%;display:grid;grid-template-columns:.95fr 1.05fr;border-radius:30px;overflow:hidden;border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(22,34,43,.5)}
+.ix-panel:not([hidden]){animation:ixIn .6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes ixIn{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.ix-visual{position:relative;display:grid;place-items:center;padding:34px;overflow:hidden}
+.ix-blob{position:absolute;width:90%;aspect-ratio:1;border-radius:46% 54% 58% 42%/48% 42% 58% 52%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.95),rgba(255,255,255,.35) 60%,rgba(255,255,255,0) 72%);animation:blob 14s ease-in-out infinite alternate}
+@keyframes blob{50%{border-radius:58% 42% 46% 54%/42% 58% 42% 58%;transform:rotate(8deg) scale(1.04)}100%{transform:rotate(-6deg) scale(.98)}}
+.ix-mol{position:relative;width:100%;max-width:300px;height:auto;overflow:visible}
+.ix-mol path{fill:none;stroke:var(--green-deep);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.ix-panel:not([hidden]) .ix-mol path{animation:draw 1.6s cubic-bezier(.4,0,.2,1) forwards}
+.ix-panel:not([hidden]) .ix-mol path:nth-child(2){animation-delay:.25s}.ix-panel:not([hidden]) .ix-mol path:nth-child(3){animation-delay:.45s}.ix-panel:not([hidden]) .ix-mol path:nth-child(n+4){animation-delay:.65s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ix-mol text{font:600 13px var(--sans);fill:var(--accent);text-anchor:middle;opacity:0}
+.ix-panel:not([hidden]) .ix-mol text{animation:fadeLab .6s ease 1.2s forwards}
+@keyframes fadeLab{to{opacity:1}}
+.ix-strength{position:absolute;top:22px;left:22px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;color:var(--green-deep)}
+.ix-note{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(22,34,43,.38)}
+.ix-copy{background:#fff;padding:40px 38px;display:flex;flex-direction:column}
+.ix-copy small{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.ix-copy h3{font-size:clamp(34px,3.2vw,46px);margin:8px 0 12px;line-height:1}
+.ix-copy>p{color:var(--ink-2);font-size:16px}
+.ix-benefits{list-style:none;padding:0;margin:22px 0;display:grid;gap:12px}
+.ix-benefits li{display:flex;gap:12px;font-size:15.5px;color:var(--ink)}
+.ix-benefits li::before{content:"";flex:none;width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.6 6.2l2.2 2.2 4.6-4.8' fill='none' stroke='%23c8553d' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.ix-best{font-size:14.5px;color:var(--ink-2);margin:0 0 18px}
+.ix-best span,.ix-found>span{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-right:8px}
+.ix-found{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ix-found a{font-size:13px;font-weight:600;text-decoration:none;color:var(--green-deep);background:var(--cream);border:1px solid var(--line);padding:6px 12px;border-radius:999px;transition:background .25s,color .25s,border-color .25s}
+.ix-found a:hover{background:var(--green);border-color:var(--green);color:#fff}
+@media (max-width:1100px){.ix{grid-template-columns:1fr}.ix-tabs{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding:4px 2px 10px;scroll-snap-type:x mandatory}.ix-tabs::-webkit-scrollbar{display:none}.ix-tab{flex:none;scroll-snap-align:start;padding:12px 16px;gap:10px}.ix-tab[aria-selected="true"]{transform:none}.ix-n{font-size:20px;min-width:0}.ix-txt b{font-size:18px}.ix-txt small{display:none}.ix-panels{min-height:0}}
+@media (max-width:760px){.ix-panel{grid-template-columns:1fr}.ix-visual{min-height:230px;padding:30px 24px 40px}.ix-mol{max-width:240px}.ix-copy{padding:28px 22px}}
+@media (prefers-reduced-motion:reduce){.ix-mol path{stroke-dashoffset:0}.ix-mol text{opacity:1}}
+.ix-help{margin-top:auto;background:var(--green-deep);color:#e7f0f1;border-radius:22px;padding:24px;display:grid;gap:10px}.ix-help b{font:500 21px var(--serif);color:#fff}.ix-help p{font-size:14.5px;color:#cfe0e3}.ix-help .btn{justify-self:start;margin-top:6px}@media (max-width:1100px){.ix-help{display:none}}

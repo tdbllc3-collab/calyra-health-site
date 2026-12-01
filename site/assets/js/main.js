@@ -137,6 +137,35 @@
       heroBg.style.transform = `translateY(${Math.min(scrollY, 900) * 0.18}px)`; ticking = false; }); }, { passive: true });
   }
 
+  // Ingredient explorer: accessible tabs + gentle autoplay (stops on any interaction)
+  $$("[data-ix]").forEach((ix) => {
+    const tabs = $$(".ix-tab", ix), panels = $$(".ix-panel", ix);
+    let cur = 0, timer = null, stopped = calm;
+    const select = (i, focus) => {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === cur); t.tabIndex = j === cur ? 0 : -1; });
+      panels.forEach((p, j) => (p.hidden = j !== cur));
+      if (focus) tabs[cur].focus();
+      if (matchMedia("(max-width:1100px)").matches) tabs[cur].scrollIntoView({ block: "nearest", inline: "nearest", behavior: calm ? "auto" : "smooth" });
+      if (!stopped) restart();
+    };
+    const stop = () => { stopped = true; clearTimeout(timer); ix.classList.remove("playing"); };
+    const restart = () => { clearTimeout(timer); ix.classList.remove("playing"); void ix.offsetWidth; ix.classList.add("playing"); timer = setTimeout(() => select(cur + 1), 6000); };
+    tabs.forEach((t, i) => t.addEventListener("click", () => { stop(); select(i); }));
+    ix.addEventListener("keydown", (e) => {
+      if (!e.target.classList.contains("ix-tab")) return;
+      const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (k) { e.preventDefault(); stop(); select(cur + k, true); }
+      if (e.key === "Home") { e.preventDefault(); stop(); select(0, true); }
+      if (e.key === "End") { e.preventDefault(); stop(); select(tabs.length - 1, true); }
+    });
+    ix.addEventListener("mouseenter", () => { if (!stopped) { clearTimeout(timer); ix.classList.remove("playing"); } });
+    ix.addEventListener("mouseleave", () => { if (!stopped) restart(); });
+    ix.addEventListener("focusin", stop);
+    // start autoplay only once the explorer is on screen
+    if (!stopped) new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { restart(); o.disconnect(); } }, { threshold: 0.35 }).observe(ix);
+  });
+
   // Reveal on scroll + evidence bars
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
