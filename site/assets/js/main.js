@@ -164,7 +164,7 @@
     ix.addEventListener("mouseleave", () => { if (!stopped) restart(); });
     ix.addEventListener("focusin", stop);
     // start autoplay only once the explorer is on screen
-    if (!stopped) new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { restart(); o.disconnect(); } }, { threshold: 0.35 }).observe(ix);
+    if (!stopped) new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { if (!stopped) restart(); o.disconnect(); } }, { threshold: 0.35 }).observe(ix);
   });
 
   // Rotating headline word (static under reduced motion)

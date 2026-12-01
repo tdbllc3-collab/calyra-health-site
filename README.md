@@ -50,3 +50,31 @@ The browser profile path must not contain a space.
    - Take payment through Stripe Checkout in `placeOrder`.
    - Send intakes to your clinical partner's API.
 7. Remove the `previewAdvance` button (it only shows in preview), set `launched: true`, and remove the noindex meta in `tools/build.js` `head()`, then rebuild.
+
+## Backend + admin dashboard (added 2026-12-01)
+Plain Node, no packages: `node:http` + `node:sqlite` + `node:crypto`. Needs Node 22.13+ (tested on 24).
+
+```
+node server/create-staff.js you@yourdomain.com admin First Last   # prints a one-time password
+node server/server.js                                             # http://127.0.0.1:8792  (admin: /admin/)
+```
+- The server serves `site/` and a JSON API under `/api`. The site detects it automatically (`API.mode === "server"`).
+  Without it (GitHub Pages, static preview) the site falls back to browser-only preview mode.
+- Database: `server/data/calyra.db` (override with `CALYRA_DB`). **Never commit or upload it; it holds patient data.**
+- Security in place: scrypt password hashing, HttpOnly SameSite session cookies, CSRF header on every write, login rate limit,
+  server-side prices (the browser can't change what an order costs), staff roles (admin / support), audit log of every
+  patient-record view and staff action, path-traversal protection, no-store API responses.
+- Admin dashboard (`/admin/`): overview, orders (approve → ship with tracking → deliver, cancel, refund), patients
+  (assessment answers + safety flags, orders, plans, check-ins), messages (reply to patients), open assessments,
+  subscriptions, contact inbox, peptide waitlist (CSV export), staff (admin only), audit log (admin only).
+- Tests: `node tools/e2e.js http://127.0.0.1:8792 <chrome> <profile>` (214 checks, server mode) and
+  `node tools/admin-e2e.js http://127.0.0.1:8792 <chrome> <profile> <admin email> <password>` (21 checks).
+
+### Before real patients use it
+1. Host on infrastructure that signs a HIPAA **BAA** (e.g. AWS, Google Cloud, Aptible), with HTTPS, `COOKIE_SECURE=1`,
+   encrypted disk and backups. Consider Postgres instead of SQLite at scale.
+2. Connect **Stripe Checkout** in `POST /api/orders` and mark `paid` from a webhook; refunds via the Stripe API.
+3. Add transactional **email** (password reset links, order and message notifications), with a BAA if emails mention care.
+4. Store skin **photos** in BAA-covered object storage (the preview keeps only the file name).
+5. Connect your **clinical partner** so clinicians review intakes in their system; staff here handle operations, not prescribing.
+6. Turn on two-factor authentication for staff before launch.
