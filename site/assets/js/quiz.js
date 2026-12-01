@@ -6,6 +6,7 @@
   const C = window.CONFIG || {};
   const DEFS = window.QUIZ_DEFS || {};
   const CAT = new URLSearchParams(location.search).get("c");
+  const PRODUCT_HINT = new URLSearchParams(location.search).get("p"); // e.g. from a product page
   const NONE = "None of these";
   const form = document.getElementById("quiz");
   const bar = document.getElementById("progress");
@@ -219,7 +220,8 @@
       submittedAt: new Date().toISOString(), flags: DEF.flags ? DEF.flags() : [] };
     window.API.saveIntake(intake);
     try { localStorage.removeItem(KEY); } catch (e) {}
-    location.href = "results.html?c=" + CAT;
+    const hint = PRODUCT_HINT && C.catalog?.[CAT]?.products?.[PRODUCT_HINT] ? "&p=" + encodeURIComponent(PRODUCT_HINT) : "";
+    location.href = "results.html?c=" + CAT + hint;
   }
 
   form.addEventListener("submit", (e) => { e.preventDefault(); next(); });

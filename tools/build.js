@@ -24,8 +24,8 @@ function walk(dir) {
 }
 
 const NAV = [
-  ["weight-loss", "weight-loss/index.html", "Weight Loss"],
   ["skin-care", "skin-care/index.html", "Skin Care"],
+  ["weight-loss", "weight-loss/index.html", "Weight Loss"],
   ["mens-health", "mens-health/index.html", "Men's Health"],
   ["peptides", "peptides/index.html", 'Peptides <span class="soon">Soon</span>'],
   ["how", "how-it-works.html", "How it works"],

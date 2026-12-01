@@ -195,6 +195,9 @@ const ok = (cond, msg) => { if (!cond) throw new Error("FAIL: " + msg); passed++
     await step({ consent: true });
     await waitNav("results.html?c=skin-care");
     ok((await ev(`return document.querySelector('input[name=med]:checked').value`)) === "dark-spots", "dark spot concern preselects Dark Spot Formula");
+    ok((await ev(`return document.querySelectorAll("#meds .med").length`)) === 9, "skin plan page offers all 9 skin treatments");
+    await go("results.html?c=skin-care&p=tazarotene");
+    ok((await ev(`return document.querySelector('input[name=med]:checked').value`)) === "tazarotene", "starting from a product page preselects that product");
     noErrors("skin funnel");
 
     /* ---------- 7. portal ---------- */

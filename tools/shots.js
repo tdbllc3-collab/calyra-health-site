@@ -15,6 +15,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const send = (method, params = {}) => new Promise((r) => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
   const ev = (x) => send("Runtime.evaluate", { expression: x, awaitPromise: true, returnByValue: true });
   await send("Page.enable");
+  await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] }); // stills: no running animations
   const w = +WIDTH, mobile = w < 600;
   await send("Emulation.setDeviceMetricsOverride", { width: w, height: mobile ? 800 : 900, deviceScaleFactor: 1, mobile });
   const go = async (u) => { console.error("nav", u); const l = new Promise((r) => loads.push(r)); await send("Page.navigate", { url: BASE + "/" + u }); await Promise.race([l, sleep(15000).then(() => console.error("load event timeout", u))]); await sleep(700); };
@@ -38,9 +39,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await send("Emulation.setDeviceMetricsOverride", { width: w, height: result.value, deviceScaleFactor: 1, mobile });
     await ev(`Promise.race([Promise.all([...document.images].map(i=>{i.loading="eager";return i.complete?1:new Promise(r=>{i.onload=i.onerror=r})})), new Promise(r=>setTimeout(r,5000))])`);
     await sleep(500);
-    const shot = await send("Page.captureScreenshot", { format: "png" });
     const name = (p === "@portal" ? "portal" : p.replace(/[\/?=#]/g, "_").replace(/\.html/, "")) + `-${w}.png`;
-    fs.writeFileSync(path.join(OUT, name), Buffer.from(shot.data, "base64"));
+    if (result.value <= 6000) {
+      const shot = await send("Page.captureScreenshot", { format: "png" });
+      fs.writeFileSync(path.join(OUT, name), Buffer.from(shot.data, "base64"));
+    } else { // very tall pages hang a single capture: save 3000px parts instead
+      for (let y = 0, n = 1; y < result.value; y += 3000, n++) {
+        const shot = await send("Page.captureScreenshot", { format: "png", clip: { x: 0, y, width: w, height: Math.min(3000, result.value - y), scale: 1 } });
+        fs.writeFileSync(path.join(OUT, name.replace(".png", `-part${n}.png`)), Buffer.from(shot.data, "base64"));
+      }
+    }
     console.log("saved", name, result.value + "px");
     await send("Emulation.setDeviceMetricsOverride", { width: w, height: mobile ? 800 : 900, deviceScaleFactor: 1, mobile });
   }

@@ -109,6 +109,34 @@
     }
   }
 
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Stagger siblings that reveal together (cards in a grid, list items)
+  $$(".reveal").forEach((el) => {
+    const sibs = [...el.parentElement.children].filter((c) => c.classList.contains("reveal"));
+    const i = sibs.indexOf(el);
+    if (i > 0 && !calm) el.style.transitionDelay = Math.min(i, 5) * 110 + "ms";
+  });
+
+  // Count-up numbers (e.g. the hero price)
+  $$("[data-countup]").forEach((el) => {
+    const m = el.textContent.match(/^(\D*)(\d+)(.*)$/); if (!m || calm) return;
+    const [, pre, num, post] = m, end = +num, dur = 1400;
+    el.textContent = pre + "0" + post;
+    setTimeout(() => { const t0 = performance.now();
+      const step = (t) => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = pre + Math.round(end * e) + post; if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step); }, 650);
+  });
+
+  // Gentle parallax on the full-width hero image
+  const heroBg = $(".hero-bg");
+  if (heroBg && !calm && matchMedia("(min-width: 761px)").matches) {
+    let ticking = false;
+    addEventListener("scroll", () => { if (ticking) return; ticking = true; requestAnimationFrame(() => {
+      heroBg.style.transform = `translateY(${Math.min(scrollY, 900) * 0.18}px)`; ticking = false; }); }, { passive: true });
+  }
+
   // Reveal on scroll + evidence bars
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;
