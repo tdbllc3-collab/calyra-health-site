@@ -175,11 +175,11 @@ API.ready.then(function () {
     const first = ys[0], last = ys[ys.length - 1];
     return `<p style="margin:8px 0 0"><b style="font:600 30px var(--serif)">${last} lbs</b> <span class="muted">${(last - first > 0 ? "+" : "") + (last - first).toFixed(1)} lbs since ${fmtDate(ws[0].date + "T12:00:00", { month: "short", day: "numeric" })}</span></p>
       <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight trend from ${first} to ${last} pounds">
-        <line x1="${P}" y1="${H - P}" x2="${W - P}" y2="${H - P}" stroke="#e5e7eb"/>
+        <line x1="${P}" y1="${H - P}" x2="${W - P}" y2="${H - P}" stroke="#e9e3d9"/>
         <text x="${P}" y="${H - 8}" font-size="11" fill="#6b7280">${fmtDate(ws[0].date + "T12:00:00", { month: "short", day: "numeric" })}</text>
         <text x="${W - P}" y="${H - 8}" font-size="11" fill="#6b7280" text-anchor="end">${fmtDate(ws[ws.length - 1].date + "T12:00:00", { month: "short", day: "numeric" })}</text>
-        <polyline points="${pts}" fill="none" stroke="#0f4c5c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-        ${ws.map((w) => `<circle cx="${X(Date.parse(w.date)).toFixed(1)}" cy="${Y(w.weight).toFixed(1)}" r="4.5" fill="#fff" stroke="#0f4c5c" stroke-width="2.5"><title>${w.date}: ${w.weight} lbs</title></circle>`).join("")}
+        <polyline points="${pts}" fill="none" stroke="#13245c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        ${ws.map((w) => `<circle cx="${X(Date.parse(w.date)).toFixed(1)}" cy="${Y(w.weight).toFixed(1)}" r="4.5" fill="#fff" stroke="#13245c" stroke-width="2.5"><title>${w.date}: ${w.weight} lbs</title></circle>`).join("")}
       </svg>`;
   }
 
