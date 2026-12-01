@@ -837,3 +837,46 @@ h3{font-weight:500}
   .hl{background-size:100% 100%}
 }
 .marquee-track{justify-content:center;gap:14px 40px}
+
+/* ===== SKIN LANDING PAGE (skin-care/start.html) ===== */
+.lp-hero{position:relative;overflow:hidden;padding:56px 0 70px;background:linear-gradient(180deg,var(--cream),var(--bg))}
+.lp-hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative;z-index:1}
+.lp-hero .pill-note{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--green-deep);background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:999px}
+.lp-hero .pill-note i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.lp-hero h1{font-size:clamp(40px,5vw,70px);line-height:1.04;margin:22px 0 18px}
+.lp-hero .lede{font-size:18.5px}
+.lp-checks{list-style:none;padding:0;margin:26px 0 30px;display:grid;gap:12px}
+.lp-checks li{display:flex;gap:12px;align-items:flex-start;font-size:16px;color:var(--ink-2)}
+.lp-copy>*{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.lp-copy>*:nth-child(2){animation-delay:.12s}.lp-copy>*:nth-child(3){animation-delay:.24s}.lp-copy>*:nth-child(4){animation-delay:.36s}.lp-copy>*:nth-child(5){animation-delay:.48s}.lp-copy>*:nth-child(6){animation-delay:.6s}
+.lp-visual{position:relative}
+.lp-visual .photo-frame img{animation:settle 2.4s cubic-bezier(.2,.7,.2,1) both}
+.lp-float{position:absolute;background:#fff;border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px -22px rgba(22,34,43,.45);display:flex;gap:10px;align-items:center;opacity:0}
+.lp-float b{display:block;font-size:15px}.lp-float small{display:block;color:var(--muted);font-size:12px}
+.lp-f1{left:-22px;bottom:14%;animation:tagIn 1s cubic-bezier(.2,.7,.2,1) .8s forwards,float 6s ease-in-out 1.8s infinite}
+.lp-f2{right:-16px;top:10%;display:block;animation:tagIn 1s cubic-bezier(.2,.7,.2,1) 1.1s forwards,float 7s ease-in-out 2.1s infinite}
+.lp-f2 small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lp-f2 b{font:500 18px var(--serif);margin:2px 0}.lp-f2 span{font-size:13px;color:var(--green)}
+.lp-picker{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.lp-chips{margin-top:26px}
+.lp-chips .chip{padding:11px 18px;font-size:14px;transition:background .25s,color .25s,border-color .25s,transform .2s}
+.lp-chips .chip:hover{transform:translateY(-2px)}
+.lp-match-card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:32px;box-shadow:0 30px 60px -40px rgba(22,34,43,.45);animation:ansIn .45s ease both}
+.lp-match-card small{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lp-match-card h3{font-size:30px;margin:6px 0 2px}
+.lp-match-card p:not(.f-ingr):not(.fine){color:var(--ink-2);margin:10px 0 4px}
+.lp-match-card .kv{margin:18px 0 22px}
+.lp-match-card .kv a{color:var(--green);font-weight:600}
+.lp-start{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:32px;padding:48px}
+.lp-start h2{margin:12px 0 12px}
+.lp-start p{color:var(--ink-2)}
+.lp-q{background:#fff;border-radius:22px;padding:26px;display:grid;gap:10px;box-shadow:0 24px 50px -36px rgba(22,34,43,.5)}
+.lp-q b{font:500 20px var(--serif);margin-bottom:6px}
+.lp-opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;font-weight:600;transition:border-color .2s,background .2s}
+.lp-opt input{accent-color:var(--accent);width:18px;height:18px}
+.lp-opt:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.lp-q .btn{margin-top:8px}
+@media (max-width:1020px){.lp-hero-grid,.lp-picker,.lp-start{grid-template-columns:1fr;gap:34px}.lp-f1{left:8px}.lp-f2{right:8px}}
+@media (max-width:760px){.lp-hero{padding:30px 0 44px}.lp-start{padding:28px 20px}.lp-match-card{padding:24px}.lp-f2{display:none}}
+@media (prefers-reduced-motion:reduce){.lp-copy>*,.lp-float{opacity:1!important}}
+.lp-hero .hero-ctas{justify-content:flex-start}

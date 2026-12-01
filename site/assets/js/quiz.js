@@ -55,6 +55,13 @@
   /* ---------- schema (from quiz-defs.js) ---------- */
   const DEF = DEFS[CAT]({ A, calc, has, anyReal, NONE, C });
   const STEPS = DEF.steps, DQ = DEF.dq;
+  // ?pre=<option> from a landing page answers the first question, so the visitor starts on step 2
+  const PRE_ANSWER = new URLSearchParams(location.search).get("pre");
+  const first = STEPS[0], firstField = first && first.fields && first.fields[0];
+  if (PRE_ANSWER && firstField && firstField.type === "radio" && firstField.options.includes(PRE_ANSWER)) {
+    A[firstField.key] = PRE_ANSWER;
+    if (!saved.step || saved.step === first.id) saved.step = (STEPS.find((x, i) => i > 0 && (!x.showIf || x.showIf())) || first).id;
+  }
   document.title = `${DEF.name} Assessment | ${C.brand || "Calyra Health"}`;
 
   /* ---------- rendering ---------- */

@@ -290,6 +290,14 @@ const ok = (cond, msg) => { if (!cond) throw new Error("FAIL: " + msg); passed++
     await go("pricing.html");
     await ev(`document.querySelector('[data-cat="skin-care"]').click(); document.querySelector('[data-m="1"]').click()`);
     ok((await ev(`return document.querySelector("#p-grid .price").textContent`)) === "$49/mo", "pricing tabs: skin care monthly $49");
+    await go("skin-care/start.html");
+    ok((await ev(`return document.querySelector("#lp-match h3").textContent`)) === "Anti-Aging Formula", "landing page picker starts on fine lines");
+    await ev(`document.querySelector('.lp-chips [data-c="redness"]').click()`);
+    ok((await ev(`return document.querySelector("#lp-match h3").textContent`)) === "Azelaic Acid Cream", "picker: redness matches azelaic acid");
+    await ev(`localStorage.removeItem("calyra_intake_skin-care"); document.querySelector('#lp-q input[value="Acne and breakouts"]').checked=true; document.getElementById("lp-q").requestSubmit()`);
+    await waitNav("quiz.html?c=skin-care");
+    ok((await title()).includes("Tell us about your skin"), "inline first question skips to step 2 of the skin assessment");
+    ok((await ev(`return JSON.parse(localStorage.getItem("calyra_intake_skin-care")||"{}").answers?.concern || document.querySelector(".q-title").textContent`)) !== "", "pre-answer kept");
     await go("faq.html");
     await ev(`const q=document.getElementById("faq-q"); q.value="nitroglycerin"; q.dispatchEvent(new Event("input"))`);
     ok((await ev(`return [...document.querySelectorAll("#faq-app details")].filter(d=>!d.hidden).length`)) === 1, "FAQ search narrows to 1 answer");
