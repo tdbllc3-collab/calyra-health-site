@@ -1044,3 +1044,43 @@ h3{font-weight:500}
 .marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:120px;z-index:1;pointer-events:none}
 .marquee::before{left:0;background:linear-gradient(90deg,#13245c,rgba(19,36,92,0))}
 .marquee::after{right:0;background:linear-gradient(270deg,#13245c,rgba(19,36,92,0))}
+.hero3 .lede{font-size:19px;max-width:40ch}
+
+/* ===== JOURNEY V2 (navy band, progress rings) ===== */
+.jx-sec{position:relative;overflow:hidden;background:linear-gradient(160deg,#13245c 0%,#0f1d45 60%,#0c2a3c 100%);color:#fff}
+.jx-glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none}
+.jx-glow.g1{width:520px;height:520px;right:-8%;top:-30%;background:rgba(20,171,139,.35);animation:drift1 18s ease-in-out infinite alternate}
+.jx-glow.g2{width:420px;height:420px;left:-10%;bottom:-40%;background:rgba(242,180,143,.18);animation:drift2 22s ease-in-out infinite alternate}
+.jx-sec .wrap{position:relative;z-index:1}
+.jx-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:52px}
+.jx-head .eyebrow{color:#f2b48f}
+.jx-head h2{color:#fff;margin-top:12px}
+.jx-head .hl{color:#f2b48f;background-image:linear-gradient(transparent 64%,rgba(242,180,143,.22) 64% 90%,transparent 90%)}
+.jx-head p{color:#c9d4ea;max-width:34ch;font-size:16.5px}
+.jx{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative;opacity:1;transform:none}
+.jx-line{position:absolute;left:12%;right:12%;top:118px;height:2px;background:rgba(255,255,255,.12);border-radius:2px}
+.jx-line i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#14ab8b,#f2b48f);box-shadow:0 0 14px rgba(20,171,139,.7);transition:transform 2s cubic-bezier(.2,.7,.2,1) .3s}
+.jx.in .jx-line i{transform:scaleX(1)}
+.jx-card{position:relative;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:24px 24px 26px;backdrop-filter:blur(10px);opacity:0;transform:translateY(22px);transition:opacity .8s var(--d),transform .8s cubic-bezier(.2,.7,.2,1) var(--d),background .3s,border-color .3s}
+.jx.in .jx-card{opacity:1;transform:none}
+.jx-card:hover{background:rgba(255,255,255,.1);border-color:rgba(20,171,139,.5);transform:translateY(-6px)}
+.jx-top{display:flex;justify-content:space-between;align-items:center}
+.jx-n{font:italic 400 34px/1 var(--serif);color:rgba(255,255,255,.35)}
+.jx-when{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0f1d45;background:#f2b48f;padding:5px 11px;border-radius:999px}
+.jx-ring{position:relative;width:76px;height:76px;margin:22px 0 18px}
+.jx-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.jx-ring circle{fill:none;stroke-width:4}
+.jx-ring .trk{stroke:rgba(255,255,255,.12)}
+.jx-ring .arc{stroke:#14ab8b;stroke-linecap:round;stroke-dashoffset:163.4;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.7,.2,1) calc(var(--d) + .4s);filter:drop-shadow(0 0 6px rgba(20,171,139,.6))}
+.jx.in .jx-ring .arc{stroke-dashoffset:var(--off)}
+.jx-ic{position:absolute;inset:14px;border-radius:50%;display:grid;place-items:center;background:rgba(20,171,139,.16);color:#7fe0c6}
+.jx-ic svg{width:24px;height:24px;transform:none}
+.jx-card h3{color:#fff;font-size:24px;margin-bottom:8px}
+.jx-card p{color:#c9d4ea;font-size:15px}
+.jx-tag{display:inline-block;margin-top:16px;font-size:12px;font-weight:600;color:#7fe0c6;border:1px solid rgba(127,224,198,.35);padding:4px 10px;border-radius:999px}
+.jx-foot{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:44px}
+.jx-foot p{color:#9fb0d0;font-size:13.5px}
+@media (max-width:1020px){.jx{grid-template-columns:1fr 1fr}.jx-line{display:none}}
+@media (max-width:760px){.jx{grid-template-columns:1fr}.jx-card{display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:start}.jx-top{grid-column:1/-1}.jx-ring{grid-row:2/5;width:64px;height:64px;margin:16px 0 0}.jx-card h3{margin-top:14px}.jx-tag{justify-self:start}}
+@media (prefers-reduced-motion:reduce){.jx-card{opacity:1;transform:none}.jx-ring .arc{stroke-dashoffset:var(--off)}.jx-line i{transform:none}}
+.jx-head .hl{background-image:linear-gradient(transparent 86%,rgba(242,180,143,.6) 86% 92%,transparent 92%)}
