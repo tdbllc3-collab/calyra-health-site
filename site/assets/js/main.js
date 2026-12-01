@@ -167,6 +167,60 @@
     if (!stopped) new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { if (!stopped) restart(); o.disconnect(); } }, { threshold: 0.35 }).observe(ix);
   });
 
+  // Home hero slider (Skin Care / Weight Loss / Men's Health)
+  $$("[data-hero-slider]").forEach((hs) => {
+    const slides = $$(".hs-slide", hs), tabs = $$(".hs-tab", hs), n = slides.length;
+    const pauseBtn = $('[data-hs="pause"]', hs), DUR = 7000;
+    let cur = 0, timer = 0, stopped = calm, hover = false, focus = false, inView = true, remain = DUR, t0 = 0, ticking = false;
+    hs.style.setProperty("--hs-dur", DUR / 1000 + "s");
+    const running = () => !stopped && !hover && !focus && inView && !document.hidden;
+    const sync = () => {
+      if (ticking) { clearTimeout(timer); remain -= performance.now() - t0; ticking = false; }
+      hs.classList.toggle("stopped", stopped);
+      pauseBtn && pauseBtn.setAttribute("aria-label", stopped ? "Play slideshow" : "Pause slideshow");
+      if (stopped) { hs.classList.remove("playing", "paused"); return; }
+      hs.classList.add("playing");
+      hs.classList.toggle("paused", !running());
+      if (running()) { t0 = performance.now(); ticking = true; timer = setTimeout(() => go(cur + 1), Math.max(0, remain)); }
+    };
+    const restartBar = () => { const bar = $("i", tabs[cur]); if (!bar) return; bar.style.animation = "none"; void bar.offsetWidth; bar.style.animation = ""; };
+    function go(i, fromUser) {
+      i = (i + n) % n;
+      if (i !== cur) {
+        slides.forEach((s, k) => { const on = k === i; s.classList.toggle("is-on", on); s.toggleAttribute("inert", !on); on ? s.removeAttribute("aria-hidden") : s.setAttribute("aria-hidden", "true"); });
+        tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === i); t.tabIndex = k === i ? 0 : -1; });
+        cur = i;
+        document.dispatchEvent(new CustomEvent("hs:change", { detail: { index: i } }));
+      }
+      if (fromUser) focus = false;
+      if (ticking) { clearTimeout(timer); ticking = false; }
+      remain = DUR; restartBar(); sync();
+    }
+    tabs.forEach((t, k) => t.addEventListener("click", () => go(k, true)));
+    $('[data-hs="prev"]', hs)?.addEventListener("click", () => go(cur - 1, true));
+    $('[data-hs="next"]', hs)?.addEventListener("click", () => go(cur + 1, true));
+    pauseBtn?.addEventListener("click", () => { stopped = !stopped; if (ticking) { clearTimeout(timer); ticking = false; } remain = DUR; restartBar(); sync(); });
+    $(".hs-tabs", hs).addEventListener("keydown", (e) => {
+      const k = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: n - 1 }[e.key];
+      if (k === undefined) return;
+      e.preventDefault(); go(k, true); tabs[cur].focus();
+    });
+    // pause while the pointer or keyboard focus is inside a slide (not on the controls)
+    const track = $(".hs-track", hs);
+    track.addEventListener("mouseenter", () => { hover = true; sync(); });
+    track.addEventListener("mouseleave", () => { hover = false; sync(); });
+    track.addEventListener("focusin", () => { focus = true; sync(); });
+    track.addEventListener("focusout", (e) => { if (!track.contains(e.relatedTarget)) { focus = false; sync(); } });
+    // swipe (ignored on the draggable 3D jar)
+    let sx = 0, sy = 0, sw = false;
+    track.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse" || e.target.closest("[data-jar3d]")) return; sx = e.clientX; sy = e.clientY; sw = true; }, { passive: true });
+    track.addEventListener("pointerup", (e) => { if (!sw) return; sw = false; const dx = e.clientX - sx, dy = e.clientY - sy; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) go(cur + (dx < 0 ? 1 : -1), true); }, { passive: true });
+    track.addEventListener("pointercancel", () => (sw = false));
+    new IntersectionObserver((en) => { inView = en[0].isIntersecting; sync(); }, { threshold: 0.3 }).observe(hs);
+    document.addEventListener("visibilitychange", sync);
+    sync();
+  });
+
   // Rotating headline word (static under reduced motion)
   $$("[data-rotate]").forEach((rot) => {
     const words = rot.dataset.rotate.split("|"); if (calm || words.length < 2) return;

@@ -121,8 +121,13 @@ async function init() {
   };
   const start = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
   const stop = () => { cancelAnimationFrame(raf); raf = 0; };
-  new IntersectionObserver((en) => { visible = en[0].isIntersecting && !document.hidden; visible ? start() : stop(); }, { threshold: 0.05 }).observe(stage);
-  document.addEventListener("visibilitychange", () => { visible = !document.hidden; visible ? start() : stop(); });
+  // only animate while on screen, tab visible, and (inside the hero slider) on the active slide
+  const slide = stage.closest(".hs-slide");
+  let inView = true;
+  const update = () => { visible = inView && !document.hidden && (!slide || slide.classList.contains("is-on")); visible ? start() : stop(); };
+  new IntersectionObserver((en) => { inView = en[0].isIntersecting; update(); }, { threshold: 0.05 }).observe(stage);
+  document.addEventListener("visibilitychange", update);
+  document.addEventListener("hs:change", update);
   renderer.render(scene, camera);
   stage.classList.add("ready");
   start();
