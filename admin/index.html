@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Calyra Health</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/brand/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/admin.css">
+</head>
+<body>
+<!-- sign in -->
+<section class="ad-login" id="login" hidden>
+  <form class="ad-login-card" id="f-login" novalidate>
+    <img src="../assets/img/brand/calyra-logo.png" alt="Calyra Health" class="ad-logo-big">
+    <h1>Staff sign in</h1>
+    <p class="muted">Admin and support team only. Every patient record you open is logged.</p>
+    <p class="ad-err" id="login-err" hidden></p>
+    <label>Email<input name="email" type="email" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="ad-btn primary" type="submit">Sign in</button>
+  </form>
+</section>
+<section class="ad-login" id="nobackend" hidden>
+  <div class="ad-login-card">
+    <img src="../assets/img/brand/calyra-logo.png" alt="Calyra Health" class="ad-logo-big">
+    <h1>Backend not running</h1>
+    <p class="muted">The admin dashboard needs the Calyra server. Start it with <code>node server/server.js</code> and open <code>http://127.0.0.1:8792/admin/</code>. The public GitHub Pages preview has no server, so this page can't work there.</p>
+  </div>
+</section>
+
+<!-- app -->
+<div class="ad-app" id="app" hidden>
+  <aside class="ad-side">
+    <a class="ad-brand" href="#overview"><img src="../assets/img/brand/calyra-logo-light.png" alt="Calyra Health"><span>Admin</span></a>
+    <nav class="ad-nav" id="nav">
+      <a href="#overview" data-v="overview">Overview</a>
+      <a href="#orders" data-v="orders">Orders <b data-badge="review"></b></a>
+      <a href="#patients" data-v="patients">Patients</a>
+      <a href="#messages" data-v="messages">Messages <b data-badge="unread"></b></a>
+      <a href="#leads" data-v="leads">Assessments <b data-badge="leads"></b></a>
+      <a href="#subscriptions" data-v="subscriptions">Subscriptions</a>
+      <a href="#contacts" data-v="contacts">Contact inbox <b data-badge="contacts"></b></a>
+      <a href="#waitlist" data-v="waitlist">Peptide waitlist</a>
+      <a href="#staff" data-v="staff" data-admin>Staff</a>
+      <a href="#audit" data-v="audit" data-admin>Audit log</a>
+    </nav>
+    <div class="ad-side-foot"><span id="who"></span><button class="ad-btn ghost sm" id="logout">Sign out</button></div>
+  </aside>
+  <main class="ad-main" id="view" aria-live="polite"></main>
+</div>
+<div class="ad-drawer" id="drawer" hidden><div class="ad-drawer-card" id="drawer-card"></div></div>
+<div class="ad-toast" id="toast" role="status"></div>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/admin.js"></script>
+</body>
+</html>

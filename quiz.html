@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Online Assessment | Calyra Health</title>
+<meta name="description" content="A short health assessment to see whether clinician-prescribed treatment could be right for you.">
+<meta name="robots" content="noindex, nofollow"><!-- PREVIEW: remove at launch -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/funnel.css">
+</head>
+<body class="funnel">
+<header class="funnel-top">
+  <div class="funnel-bar">
+    <button class="back" id="back" aria-label="Back" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <a href="index.html" class="logo"><picture><source type="image/webp" srcset="assets/img/brand/calyra-logo.webp"><img class="logo-img" src="assets/img/brand/calyra-logo.png" alt="Calyra Health" width="297" height="128"></picture></a>
+    <span class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Private &amp; secure</span></span>
+  </div>
+  <div class="progress"><i id="progress"></i></div>
+</header>
+<main class="quiz-wrap">
+  <form id="quiz" novalidate autocomplete="on"></form>
+</main>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/quiz-defs.js"></script>
+<script src="assets/js/quiz.js"></script>
+</body>
+</html>

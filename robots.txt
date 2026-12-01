@@ -1,0 +1,8 @@
+# PREVIEW: every page also carries noindex until launch.
+User-agent: *
+Disallow: /account/
+Disallow: /checkout.html
+Disallow: /order-confirmed.html
+Disallow: /results.html
+
+Sitemap: https://www.example.com/sitemap.xml
