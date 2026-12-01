@@ -166,6 +166,23 @@
     if (!stopped) new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { restart(); o.disconnect(); } }, { threshold: 0.35 }).observe(ix);
   });
 
+  // Rotating headline word (static under reduced motion)
+  $$("[data-rotate]").forEach((rot) => {
+    const words = rot.dataset.rotate.split("|"); if (calm || words.length < 2) return;
+    let i = words.length - 1; const word = $(".rot-word", rot);
+    const measure = (w) => { const m = word.cloneNode(); m.textContent = w; m.className = "rot-word"; m.style.position = "absolute"; m.style.visibility = "hidden"; rot.appendChild(m); const px = m.getBoundingClientRect().width; m.remove(); return px; };
+    rot.style.width = measure(word.textContent) + "px";
+    setTimeout(function next() {
+      i = (i + 1) % words.length;
+      word.classList.remove("in"); word.classList.add("out");
+      setTimeout(() => {
+        word.textContent = words[i]; rot.style.width = measure(words[i]) + "px";
+        word.classList.remove("out"); word.classList.add("in");
+      }, 420);
+      setTimeout(next, i === words.length - 1 ? 3600 : 2300);
+    }, 2600);
+  });
+
   // Reveal on scroll + evidence bars
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (!e.isIntersecting) return;

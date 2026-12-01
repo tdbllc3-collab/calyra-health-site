@@ -296,6 +296,9 @@ const ok = (cond, msg) => { if (!cond) throw new Error("FAIL: " + msg); passed++
     await ev(`document.getElementById("ix-t2").dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowDown",bubbles:true}))`);
     ok((await ev(`return document.querySelector(".ix-panel:not([hidden]) h3").textContent`)) === "Clindamycin", "ingredient explorer: arrow keys move between ingredients");
     ok((await ev(`return document.querySelectorAll(".ix-panel:not([hidden])").length`)) === 1, "only one ingredient panel visible at a time");
+    await ev(`localStorage.removeItem("calyra_intake_skin-care"); document.querySelectorAll(".goal-chip")[1].click()`);
+    await waitNav("quiz.html?c=skin-care");
+    ok((await title()).includes("Tell us about your skin"), "hero goal chip opens the skin assessment at step 2");
     await go("skin-care/start.html");
     ok((await ev(`return document.querySelector("#lp-match h3").textContent`)) === "Anti-Aging Formula", "landing page picker starts on fine lines");
     await ev(`document.querySelector('.lp-chips [data-c="redness"]').click()`);
