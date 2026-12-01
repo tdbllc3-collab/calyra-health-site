@@ -7,7 +7,8 @@
 <meta name="description" content="Prescription treatment online from licensed US clinicians: GLP-1 weight loss, custom skin care formulas and ED medication, delivered to your door. Peptides coming soon.">
 <meta name="robots" content="noindex, nofollow"><!-- PREVIEW: remove at launch -->
 <link rel="canonical" href="https://www.example.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f4c5c'/%3E%3Cpath d='M21 10.5a7 7 0 1 0 0 11' stroke='%23fff' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/styles.css">
@@ -79,7 +80,7 @@
 
 <header class="site-header">
   <nav class="wrap nav" aria-label="Main">
-    <a href="index.html" class="logo" aria-label="Calyra Health home"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f4c5c"/><path d="M21 10.5a7 7 0 1 0 0 11" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>CALYRA</a>
+    <a href="index.html" class="logo" aria-label="Calyra Health home"><picture><source type="image/webp" srcset="assets/img/brand/calyra-logo.webp"><img class="logo-img" src="assets/img/brand/calyra-logo.png" alt="Calyra Health" width="297" height="128"></picture></a>
     <ul class="nav-links">
       <li><a href="skin-care/index.html">Skin Care</a></li>
       <li><a href="weight-loss/index.html">Weight Loss</a></li>
@@ -99,14 +100,10 @@
 <main id="main">
 
 <!-- HERO -->
-<section class="hero-full">
-  <picture class="hero-bg">
-    <source type="image/webp" srcset="assets/img/people/skin-hero-640.webp 800w, assets/img/people/skin-hero-1280.webp 1280w, assets/img/people/skin-hero.webp 1920w" sizes="100vw">
-    <img src="assets/img/people/skin-hero.jpg" alt="Calyra Anti-Aging Formula, a prescription tretinoin and niacinamide cream in a frosted jar with a teal lid, on a stone pedestal" width="1920" height="1080" fetchpriority="high">
-  </picture>
-  <span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span>
-  <div class="wrap hero-full-inner">
-    <div class="hero-full-copy">
+<section class="hero3">
+  <div class="hero3-bg" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+  <div class="wrap hero3-grid">
+    <div class="hero-full-copy hero3-copy">
       <span class="pill-note"><i></i>New · Prescription skin care</span>
       <h1>Skin care, <span class="hl">prescribed</span> for your skin.</h1>
       <p class="lede">Share a few photos and your skin goals. A licensed clinician prescribes a formula with tretinoin and other ingredients you can't buy over the counter, mixed for you and delivered to your door.</p>
@@ -120,9 +117,21 @@
         <li><b>Free</b><span>shipping &amp; adjustments</span></li>
       </ul>
     </div>
-    <a class="hero-tag" href="skin-care/anti-aging.html"><small>Anti-Aging Formula</small><b>Tretinoin + niacinamide</b><span>from <span data-price="anti-aging.6">TBD</span>/mo →</span></a>
+    <div class="hero3-stage">
+      <div class="podium" aria-hidden="true"><span></span></div>
+      <div class="jar3d" data-jar3d>
+        <picture class="jar3d-poster"><source type="image/webp" srcset="assets/img/people/hero-jar.webp"><img src="assets/img/people/hero-jar.png" alt="Calyra Anti-Aging Formula, a prescription tretinoin and niacinamide cream in a frosted glass jar with a teal cap" width="554" height="530" fetchpriority="high"></picture>
+      </div>
+      <span class="orbit-chip c1" aria-hidden="true"><i></i>Tretinoin</span>
+      <span class="orbit-chip c2" aria-hidden="true"><i></i>Niacinamide</span>
+      <span class="orbit-chip c3" aria-hidden="true"><b>✓</b>Clinician-reviewed</span>
+      <a class="hero-tag" href="skin-care/anti-aging.html"><small>Anti-Aging Formula</small><b>Tretinoin + niacinamide</b><span>from <span data-price="anti-aging.6">TBD</span>/mo →</span></a>
+      <span class="drag-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Drag to rotate</span>
+    </div>
   </div>
 </section>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
+<script type="module" src="assets/js/hero3d.js"></script>
 
 <section class="treat-row">
   <div class="wrap">
@@ -480,7 +489,7 @@
     </div>
     <div class="f-grid">
       <div class="f-brand">
-        <a href="index.html" class="logo"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f4c5c"/><path d="M21 10.5a7 7 0 1 0 0 11" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>CALYRA</a>
+        <a href="index.html" class="logo" aria-label="Calyra Health home"><picture><source type="image/webp" srcset="assets/img/brand/calyra-logo-light.webp"><img class="logo-img" src="assets/img/brand/calyra-logo-light.png" alt="Calyra Health" width="297" height="128"></picture></a>
         <p>Prescription skin care, weight loss and men's health from licensed clinicians, delivered across the United States.</p>
         <a href="quiz.html" class="btn btn-green" style="margin-top:22px">Get started</a>
       </div>

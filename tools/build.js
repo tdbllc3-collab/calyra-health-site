@@ -44,7 +44,8 @@ function head(meta, rel, extraCss) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
 ${meta.description ? `<meta name="description" content="${meta.description}">\n` : ""}<meta name="robots" content="noindex, nofollow"><!-- PREVIEW: remove at launch -->
-${meta.layout === "site" && !meta.noCanonical ? `<link rel="canonical" href="${canonical}">\n` : ""}<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f4c5c'/%3E%3Cpath d='M21 10.5a7 7 0 1 0 0 11' stroke='%23fff' stroke-width='3.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+${meta.layout === "site" && !meta.noCanonical ? `<link rel="canonical" href="${canonical}">\n` : ""}<link rel="icon" type="image/png" sizes="32x32" href="{{root}}assets/img/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="{{root}}assets/img/brand/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{root}}assets/css/styles.css">
@@ -56,7 +57,7 @@ function header(meta) {
   const links = NAV.map(([k, href, label]) => `<li><a href="{{root}}${href}"${meta.nav === k ? ' aria-current="page"' : ""}>${label}</a></li>`).join("\n      ");
   return `<header class="site-header">
   <nav class="wrap nav" aria-label="Main">
-    <a href="{{root}}index.html" class="logo" aria-label="${BRAND} home">${LOGO_MARK}CALYRA</a>
+    <a href="{{root}}index.html" class="logo" aria-label="${BRAND} home"><picture><source type="image/webp" srcset="{{root}}assets/img/brand/calyra-logo.webp"><img class="logo-img" src="{{root}}assets/img/brand/calyra-logo.png" alt="Calyra Health" width="297" height="128"></picture></a>
     <ul class="nav-links">
       ${links}
       <li class="m-only"><a href="{{root}}login.html" data-auth-link>Log in</a></li>
@@ -109,7 +110,7 @@ function layoutFunnel(meta, body, rel) {
 <header class="funnel-top">
   <div class="funnel-bar">
     ${meta.back ? '<button class="back" id="back" aria-label="Back" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>' : ""}
-    <a href="{{root}}index.html" class="logo">${LOGO_MARK}CALYRA</a>
+    <a href="{{root}}index.html" class="logo"><picture><source type="image/webp" srcset="{{root}}assets/img/brand/calyra-logo.webp"><img class="logo-img" src="{{root}}assets/img/brand/calyra-logo.png" alt="Calyra Health" width="297" height="128"></picture></a>
     <span class="secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Private &amp; secure</span></span>
   </div>
   ${meta.progress ? '<div class="progress"><i id="progress"></i></div>' : ""}
@@ -125,7 +126,7 @@ function layoutPortal(meta, body, rel) {
 <body class="portal-body">
 <header class="portal-top">
   <div class="portal-bar">
-    <a href="{{root}}index.html" class="logo">${LOGO_MARK}CALYRA</a>
+    <a href="{{root}}index.html" class="logo"><picture><source type="image/webp" srcset="{{root}}assets/img/brand/calyra-logo.webp"><img class="logo-img" src="{{root}}assets/img/brand/calyra-logo.png" alt="Calyra Health" width="297" height="128"></picture></a>
     <div class="portal-user"><span id="pu-name"></span><button class="btn btn-ghost btn-sm" id="logout">Log out</button></div>
   </div>
 </header>

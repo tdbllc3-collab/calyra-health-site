@@ -1,13 +1,9 @@
 <!--@ {"title":"Prescription Skin Care, Weight Loss & Men's Health Online","description":"Prescription treatment online from licensed US clinicians: GLP-1 weight loss, custom skin care formulas and ED medication, delivered to your door. Peptides coming soon.","nav":"home","schema":{"@context":"https://schema.org","@type":"Organization","name":"Calyra Health","url":"https://www.example.com/"}} -->
 <!-- HERO -->
-<section class="hero-full">
-  <picture class="hero-bg">
-    <source type="image/webp" srcset="{{root}}assets/img/people/skin-hero-640.webp 800w, {{root}}assets/img/people/skin-hero-1280.webp 1280w, {{root}}assets/img/people/skin-hero.webp 1920w" sizes="100vw">
-    <img src="{{root}}assets/img/people/skin-hero.jpg" alt="Calyra Anti-Aging Formula, a prescription tretinoin and niacinamide cream in a frosted jar with a teal lid, on a stone pedestal" width="1920" height="1080" fetchpriority="high">
-  </picture>
-  <span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span>
-  <div class="wrap hero-full-inner">
-    <div class="hero-full-copy">
+<section class="hero3">
+  <div class="hero3-bg" aria-hidden="true"><span class="g1"></span><span class="g2"></span><span class="g3"></span></div>
+  <div class="wrap hero3-grid">
+    <div class="hero-full-copy hero3-copy">
       <span class="pill-note"><i></i>New · Prescription skin care</span>
       <h1>Skin care, <span class="hl">prescribed</span> for your skin.</h1>
       <p class="lede">Share a few photos and your skin goals. A licensed clinician prescribes a formula with tretinoin and other ingredients you can't buy over the counter, mixed for you and delivered to your door.</p>
@@ -21,9 +17,21 @@
         <li><b>Free</b><span>shipping &amp; adjustments</span></li>
       </ul>
     </div>
-    <a class="hero-tag" href="skin-care/anti-aging.html"><small>Anti-Aging Formula</small><b>Tretinoin + niacinamide</b><span>from <span data-price="anti-aging.6">TBD</span>/mo →</span></a>
+    <div class="hero3-stage">
+      <div class="podium" aria-hidden="true"><span></span></div>
+      <div class="jar3d" data-jar3d>
+        <picture class="jar3d-poster"><source type="image/webp" srcset="assets/img/people/hero-jar.webp"><img src="assets/img/people/hero-jar.png" alt="Calyra Anti-Aging Formula, a prescription tretinoin and niacinamide cream in a frosted glass jar with a teal cap" width="554" height="530" fetchpriority="high"></picture>
+      </div>
+      <span class="orbit-chip c1" aria-hidden="true"><i></i>Tretinoin</span>
+      <span class="orbit-chip c2" aria-hidden="true"><i></i>Niacinamide</span>
+      <span class="orbit-chip c3" aria-hidden="true"><b>✓</b>Clinician-reviewed</span>
+      <a class="hero-tag" href="skin-care/anti-aging.html"><small>Anti-Aging Formula</small><b>Tretinoin + niacinamide</b><span>from <span data-price="anti-aging.6">TBD</span>/mo →</span></a>
+      <span class="drag-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12h16M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg>Drag to rotate</span>
+    </div>
   </div>
 </section>
+<script type="importmap">{"imports":{"three":"./assets/vendor/three/three.module.min.js"}}</script>
+<script type="module" src="assets/js/hero3d.js"></script>
 
 <section class="treat-row">
   <div class="wrap">
