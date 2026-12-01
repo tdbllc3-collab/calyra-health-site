@@ -22,8 +22,7 @@
   };
 
   // Logged-in state in the header
-  const me = window.API && API.me();
-  if (me) $$("[data-auth-link]").forEach((a) => { a.textContent = "My account"; a.href = a.getAttribute("href").replace(/login\.html$/, "account/index.html"); });
+  if (window.API) API.ready.then(() => { if (API.me()) $$("[data-auth-link]").forEach((a) => { a.textContent = "My account"; a.href = a.getAttribute("href").replace(/login\.html$/, "account/index.html"); }); });
 
   // Preview banner
   if (!C.launched) {
@@ -137,23 +136,25 @@
       heroBg.style.transform = `translateY(${Math.min(scrollY, 900) * 0.18}px)`; ticking = false; }); }, { passive: true });
   }
 
-  // Ingredient explorer: accessible tabs + gentle autoplay (stops on any interaction)
+  // Tab explorers (ingredients [data-ix]; week-by-week [data-ix][data-jr]): accessible tabs + gentle autoplay (stops on any interaction)
   $$("[data-ix]").forEach((ix) => {
-    const tabs = $$(".ix-tab", ix), panels = $$(".ix-panel", ix);
+    const tabs = $$('[role="tab"]', ix), panels = $$('[role="tabpanel"]', ix), list = tabs[0].parentElement;
     let cur = 0, timer = null, stopped = calm;
     const select = (i, focus) => {
       cur = (i + tabs.length) % tabs.length;
-      tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === cur); t.tabIndex = j === cur ? 0 : -1; });
+      tabs.forEach((t, j) => { t.setAttribute("aria-selected", j === cur); t.tabIndex = j === cur ? 0 : -1; t.classList.toggle("done", j < cur); });
       panels.forEach((p, j) => (p.hidden = j !== cur));
+      ix.dataset.cur = cur;
       if (focus) tabs[cur].focus();
-      if (matchMedia("(max-width:1100px)").matches) tabs[cur].scrollIntoView({ block: "nearest", inline: "nearest", behavior: calm ? "auto" : "smooth" });
+      // scroll only the tab strip sideways; scrollIntoView could also move the page vertically during autoplay
+      if (list.scrollWidth > list.clientWidth + 2) list.scrollTo({ left: list.scrollLeft + tabs[cur].getBoundingClientRect().left - list.getBoundingClientRect().left - 16, behavior: calm ? "auto" : "smooth" });
       if (!stopped) restart();
     };
     const stop = () => { stopped = true; clearTimeout(timer); ix.classList.remove("playing"); };
     const restart = () => { clearTimeout(timer); ix.classList.remove("playing"); void ix.offsetWidth; ix.classList.add("playing"); timer = setTimeout(() => select(cur + 1), 6000); };
     tabs.forEach((t, i) => t.addEventListener("click", () => { stop(); select(i); }));
     ix.addEventListener("keydown", (e) => {
-      if (!e.target.classList.contains("ix-tab")) return;
+      if (e.target.getAttribute("role") !== "tab") return;
       const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
       if (k) { e.preventDefault(); stop(); select(cur + k, true); }
       if (e.key === "Home") { e.preventDefault(); stop(); select(0, true); }

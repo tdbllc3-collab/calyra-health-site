@@ -14,6 +14,7 @@ for (const page of pages) {
     if (m[2]) continue; // portal tabs are hash routes handled by portal.js
     if (/^(https?:|mailto:|tel:|data:|javascript:)/.test(url)) continue;
     checked++;
+    if (url.startsWith("#") && /[\\/]admin[\\/]/.test(page)) continue; // admin dashboard: hash routes handled by admin.js
     if (url.startsWith("#")) {
       if (url.length > 1 && !ids.has(url.slice(1)) && !/^#(vial|bottle|pen|parcel|chk|jar|tube)$/.test(url)) { console.log(`MISSING ANCHOR ${path.relative(SITE, page)} -> ${url}`); bad++; }
       continue;

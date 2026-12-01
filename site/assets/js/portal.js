@@ -1,5 +1,5 @@
 /* Patient portal (account/index.html). Hash-routed tabs; every read/write goes through API. */
-(function () {
+API.ready.then(function () {
   const C = window.CONFIG, { $, $$, esc, money, fmtDate, toast, setBusy, showError, formData, isPreview } = window.UI;
   if (!API.me()) { location.replace("../login.html?next=account/index.html"); return; }
   const view = $("#portal");
@@ -10,7 +10,7 @@
   const statusPill = (s) => `<span class="pill pill-${s}">${esc(API.STATUS_LABEL[s] || s)}</span>`;
 
   $("#pu-name").textContent = API.me().first + " " + API.me().last;
-  $("#logout").addEventListener("click", () => { API.logout(); location.href = "../index.html"; });
+  $("#logout").addEventListener("click", () => { API.logout().then(() => (location.href = "../index.html")); });
 
   function unread() {
     let seen = 0; try { seen = +localStorage.getItem(SEEN) || 0; } catch (e) {}
@@ -61,7 +61,7 @@
         ${tracker(o)}
         <dl class="kv"><dt>Placed</dt><dd>${fmtDate(o.created)}</dd><dt>Plan</dt><dd>${o.months === 1 ? "Monthly" : o.months + " months"} · ${money(o.rate)}/mo</dd><dt>Total</dt><dd>${money(o.total)}${o.paid ? "" : ' <span class="muted">(preview: not charged)</span>'}</dd><dt>Ship to</dt><dd>${esc([o.address.line1, o.address.line2, o.address.city, o.address.state + " " + o.address.zip].filter(Boolean).join(", "))}</dd></dl>
         <details class="p-events"><summary>Order history (${o.events.length})</summary><ul>${o.events.slice().reverse().map((e) => `<li><b>${fmtDate(e.at, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}</b> ${esc(e.note)}</li>`).join("")}</ul></details>
-        ${isPreview && o.status !== "delivered" ? `<button class="btn btn-ghost btn-sm" data-advance="${o.id}">Simulate next step (preview)</button>` : ""}
+        ${isPreview && API.mode === "preview" && o.status !== "delivered" ? `<button class="btn btn-ghost btn-sm" data-advance="${o.id}">Simulate next step (preview)</button>` : ""}
       </div>`).join("");
     },
 
@@ -74,7 +74,7 @@
           <form id="f-msg" class="chat-form" novalidate>
             <label class="sr" for="msg-text">Message</label>
             <textarea class="textarea" id="msg-text" name="text" placeholder="Ask about side effects, dosing, shipping or billing…" maxlength="2000"></textarea>
-            <div class="p-row"><span class="muted" style="font-size:13px">${isPreview ? "Preview: messages are saved here and reach your care team once the backend is connected." : "Your care team usually replies within one business day."}</span><button class="btn btn-primary btn-sm" type="submit">Send</button></div>
+            <div class="p-row"><span class="muted" style="font-size:13px">${API.mode === "preview" ? "Preview: messages are saved in this browser until the backend is connected." : "Your care team usually replies within one business day."}</span><button class="btn btn-primary btn-sm" type="submit">Send</button></div>
           </form>
         </div>
         <p class="notice red" style="margin-top:16px"><b>Not for emergencies.</b> If you have severe symptoms, call 911.</p>`;
@@ -237,4 +237,4 @@
     try { await API.updateSubscription(card.dataset.cat, a); toast({ pause: "Plan paused for one month", resume: "Plan resumed", reactivate: "Plan reactivated" }[a]); render(); }
     catch (err) { toast(err.userMessage || "Something went wrong", "err"); setBusy(act, false); }
   });
-})();
+});

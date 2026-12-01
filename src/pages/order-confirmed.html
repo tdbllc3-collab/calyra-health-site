@@ -23,7 +23,7 @@
   </div>
 </main>
 <script>
-addEventListener("DOMContentLoaded", function () {
+addEventListener("DOMContentLoaded", () => API.ready.then(function () {
   const o = API.order(new URLSearchParams(location.search).get("id"));
   const me = API.me();
   if (!o || !me) { document.getElementById("missing").hidden = false; return; }
@@ -31,5 +31,5 @@ addEventListener("DOMContentLoaded", function () {
   t("o-id", o.id); t("o-name", me.first); t("o-med", o.name); t("o-state", o.address.state);
   t("o-addr", [o.address.line1, o.address.city, o.address.state + " " + o.address.zip].join(", "));
   document.getElementById("ok").hidden = false;
-});
+}));
 </script>

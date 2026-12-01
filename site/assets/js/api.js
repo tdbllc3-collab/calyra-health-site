@@ -1,5 +1,9 @@
 /* ============================================================
-   API: the ONLY data layer. Every page calls these methods; none touch storage directly.
+   API: the ONLY data layer. Dual mode:
+   - SERVER: if /api/health answers (node server/server.js), everything goes to the backend + database.
+   - PREVIEW: otherwise (GitHub Pages, static preview) data stays in this browser's localStorage.
+   Pages call the same methods either way, and wait for API.ready before reading account data.
+   Every page calls these methods; none touch storage directly.
 
    PREVIEW: data lives in this browser's localStorage, so nothing leaves the device.
    LAUNCH:  replace each method body with a fetch() to your HIPAA-compliant backend (with a
@@ -7,7 +11,7 @@
             Passwords must be hashed server-side (bcrypt/argon2); the hashing here only keeps
             plain text out of localStorage in the preview.
    ============================================================ */
-window.API = (function () {
+const LocalAPI = (function () {
   const K = { users: "calyra_users", session: "calyra_session", intakes: "calyra_intakes", cart: "calyra_cart", contact: "calyra_contact_msgs", waitlist: "calyra_waitlist" };
   const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -78,7 +82,7 @@ window.API = (function () {
       claimIntakes(u); saveUser(u);
       return publicUser(u);
     },
-    logout() { del(K.session); },
+    logout() { del(K.session); return Promise.resolve(); },
     me() { return publicUser(current()); },
     async requestReset(email) {
       await tick();
@@ -221,4 +225,96 @@ window.API = (function () {
       set(K.waitlist, list); return { ok: true };
     },
   };
+})();
+
+const RemoteAPI = (function () {
+  const root = (document.querySelector('link[href$="assets/css/styles.css"]')?.getAttribute("href").match(/^(\.\.\/)*/) || [""])[0];
+  const BASE = root + "api/";
+  let cache = { user: null, intakes: {}, orders: [], subscriptions: [], messages: [], checkins: [] };
+  const get = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const set = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const del = (k) => { try { localStorage.removeItem(k); } catch (e) {} };
+  const fail = (msg) => { const e = new Error(msg); e.userMessage = msg; throw e; };
+  async function call(method, path, body) {
+    let r;
+    try { r = await fetch(BASE + path, { method, credentials: "same-origin", headers: { "Content-Type": "application/json", "X-Calyra": "1" }, body: body ? JSON.stringify(body) : undefined }); }
+    catch (e) { fail("We couldn't reach the server. Check your connection and try again."); }
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) fail(data.error || "Something went wrong. Please try again.");
+    return data;
+  }
+  const absorb = (b) => { cache = { user: null, intakes: {}, orders: [], subscriptions: [], messages: [], checkins: [], ...b }; return cache; };
+  const refresh = async () => absorb(await call("GET", "bootstrap"));
+  const pub = () => cache.user && { email: cache.user.email, first: cache.user.first, last: cache.user.last, phone: cache.user.phone, address: cache.user.address, created: cache.user.created };
+  return {
+    mode: "server",
+    STATUS: ["review", "approved", "shipped", "delivered"],
+    STATUS_LABEL: { review: "Clinician review", approved: "Prescribed", shipped: "Shipped", delivered: "Delivered", refunded: "Refunded", cancelled: "Cancelled" },
+    PASSWORD_RULE: (p) => p && p.length >= 8 && /[A-Za-z]/.test(p) && /\d/.test(p),
+    init: refresh,
+    /* auth */
+    async signup(d) { absorb(await call("POST", "auth/signup", d)); return pub(); },
+    async login(email, password) { absorb(await call("POST", "auth/login", { email, password })); return pub(); },
+    async logout() { await call("POST", "auth/logout").catch(() => {}); absorb({ intakes: cache.intakes }); },
+    me() { return pub(); },
+    async requestReset(email) { return call("POST", "auth/reset", { email }); },
+    async changePassword(oldPw, newPw) { await call("POST", "auth/password", { old: oldPw, new: newPw }); return true; },
+    async updateProfile(patch) { const u = await call("PATCH", "me", patch); cache.user = u; return pub(); },
+    async deleteAccount() { await call("DELETE", "me"); del("calyra_cart"); absorb({}); return true; },
+    /* intake + cart (cart holds no health data, so it stays in the browser) */
+    async saveIntake(intake) { const r = await call("POST", "intakes", intake); cache.intakes[r.category] = r; return r; },
+    intake(cat) { return cache.intakes[cat] || null; },
+    intakes() { return { ...cache.intakes }; },
+    lastIntake() { return Object.values(cache.intakes).sort((a, b) => b.submittedAt.localeCompare(a.submittedAt))[0] || null; },
+    setCart({ product, months }) {
+      const p = window.CONFIG.product(product); if (!p || !p.prices[months]) fail("That plan isn't available.");
+      set("calyra_cart", { product, cat: p.cat, months: +months, rate: p.prices[months], at: new Date().toISOString() });
+    },
+    cart() { return get("calyra_cart", null); },
+    /* orders */
+    async placeOrder({ address, consents }) {
+      const cart = this.cart(); if (!cart) fail("Please choose a plan first.");
+      const o = await call("POST", "orders", { cart: { product: cart.product, months: cart.months }, address, consents });
+      del("calyra_cart"); await refresh(); return o;
+    },
+    orders() { return cache.orders; },
+    order(id) { return cache.orders.find((o) => o.id === id) || null; },
+    previewAdvance() { return null; }, // staff move orders from the admin dashboard
+    /* subscriptions */
+    subscriptions() { return cache.subscriptions; },
+    async updateSubscription(cat, action, value) {
+      const body = action === "cancel" ? { reason: value } : action === "change" ? value : {};
+      const s = await call("POST", `subscriptions/${encodeURIComponent(cat)}/${action}`, body); await refresh(); return s;
+    },
+    /* messages + check-ins */
+    messages() { return cache.messages; },
+    async sendMessage(text) { const m = await call("POST", "messages", { text }); await refresh(); return m; },
+    checkins() { return cache.checkins; },
+    async addCheckin(d) { const c = await call("POST", "checkins", d); await refresh(); return c; },
+    async deleteCheckin(id) { await call("DELETE", "checkins/" + id); await refresh(); },
+    /* forms */
+    async contact(d) { return call("POST", "contact", d); },
+    async joinWaitlist(d) { return call("POST", "waitlist", d); },
+  };
+})();
+
+/* ---- choose the implementation ---- */
+window.API = (function () {
+  const api = { mode: "preview" };
+  const adopt = (impl) => { for (const k of Object.keys(impl)) api[k] = typeof impl[k] === "function" ? impl[k].bind(impl) : impl[k]; };
+  LocalAPI.mode = "preview";
+  adopt(LocalAPI);
+  async function probe() {
+    if (!/^https?:$/.test(location.protocol)) return false;
+    const root = (document.querySelector('link[href$="assets/css/styles.css"]')?.getAttribute("href").match(/^(\.\.\/)*/) || [""])[0];
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 2500);
+    try { const r = await fetch(root + "api/health", { signal: ctl.signal, cache: "no-store" }); clearTimeout(t); if (!r.ok) return false; const j = await r.json(); return j && j.backend === "calyra"; }
+    catch (e) { return false; }
+  }
+  api.ready = probe().then(async (ok) => {
+    if (!ok) return api;
+    try { await RemoteAPI.init(); adopt(RemoteAPI); api.mode = "server"; } catch (e) { console.warn("Backend unreachable, using preview mode:", e && e.message); }
+    return api;
+  });
+  return api;
 })();

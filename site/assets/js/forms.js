@@ -1,5 +1,5 @@
 /* Forms on marketing pages: login, signup, password reset, contact, peptide waitlist. */
-(function () {
+API.ready.then(function () {
   const { $, $$, setBusy, showError, formData, toast } = window.UI;
   const root = (document.querySelector('link[href$="assets/css/styles.css"]').getAttribute("href").match(/^(\.\.\/)*/) || [""])[0];
   const next = new URLSearchParams(location.search).get("next");
@@ -42,4 +42,4 @@
   /* prefill contact form for logged-in users */
   const me = API.me(), cf = $("#f-contact");
   if (me && cf) { cf.name.value = `${me.first} ${me.last}`; cf.email.value = me.email; }
-})();
+});

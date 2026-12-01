@@ -2,7 +2,7 @@
    Pre-screen rules follow the FDA labels for chronic weight management
    (BMI >= 30, or >= 27 with a weight-related condition) and their main contraindications.
    A licensed clinician makes the final decision; this only screens people out early. */
-(function () {
+API.ready.then(function () {
   const C = window.CONFIG || {};
   const DEFS = window.QUIZ_DEFS || {};
   const CAT = new URLSearchParams(location.search).get("c");
@@ -225,10 +225,12 @@
   function finish() {
     const intake = { category: CAT, answers: A, bmi: calc.heightIn() ? +calc.bmi().toFixed(1) : null, age: calc.age(),
       submittedAt: new Date().toISOString(), flags: DEF.flags ? DEF.flags() : [] };
-    window.API.saveIntake(intake);
-    try { localStorage.removeItem(KEY); } catch (e) {}
+    const btn = form.querySelector("button[type=submit]"); if (btn) { btn.disabled = true; btn.textContent = "Saving…"; }
+    return Promise.resolve(window.API.saveIntake(intake)).then(() => {
+      try { localStorage.removeItem(KEY); } catch (e) {}
     const hint = PRODUCT_HINT && C.catalog?.[CAT]?.products?.[PRODUCT_HINT] ? "&p=" + encodeURIComponent(PRODUCT_HINT) : "";
     location.href = "results.html?c=" + CAT + hint;
+    }).catch((err) => { if (btn) { btn.disabled = false; btn.textContent = "See my options"; } alert(err.userMessage || "We couldn't save your answers. Please try again."); });
   }
 
   form.addEventListener("submit", (e) => { e.preventDefault(); next(); });
@@ -240,4 +242,4 @@
   // Rebuild history when resuming mid-quiz
   if (current !== STEPS[0].id) { const vis = visible(); history = vis.slice(0, Math.max(0, vis.findIndex((s) => s.id === current))).map((s) => s.id); }
   render();
-})();
+});

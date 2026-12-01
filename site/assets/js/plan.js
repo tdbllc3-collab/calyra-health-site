@@ -1,5 +1,5 @@
 /* Plan selection (results.html): choose product + term for one category, then go to checkout. */
-(function () {
+API.ready.then(function () {
   const C = window.CONFIG, { $, esc, money } = window.UI;
   const params = new URLSearchParams(location.search);
   let cat = params.get("c");
@@ -67,4 +67,4 @@
   draw();
 
   $("#checkout").addEventListener("click", () => { API.setCart({ product, months: term }); location.href = "checkout.html"; });
-})();
+});

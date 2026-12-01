@@ -207,10 +207,11 @@ const ok = (cond, msg) => { if (!cond) throw new Error("FAIL: " + msg); passed++
     ok(await ev(`return document.body.textContent.includes("Skin Care assessment is complete")`), "unpaid skin assessment prompts plan choice");
     await go("account/index.html#orders");
     ok((await ev(`return document.querySelectorAll(".order").length`)) === 2, "2 orders listed");
-    if (LOCAL) {
+    const MODE = await ev("return API.mode");
+    if (LOCAL && MODE === "preview") {
       await ev(`document.querySelector("[data-advance]").click()`); await sleep(200);
       ok((await ev(`return document.querySelector(".order .pill").textContent`)) === "Prescribed", "simulate next step moves order to Prescribed");
-    } else ok(await ev(`return !document.querySelector("[data-advance]")`), "preview-only 'simulate next step' is hidden on the live domain");
+    } else ok(await ev(`return !document.querySelector("[data-advance]")`), `preview-only 'simulate next step' is hidden (${MODE} mode)`);
     await go("account/index.html#messages");
     await ev(`document.getElementById("msg-text").value="Is nausea normal in week one?"; document.getElementById("f-msg").requestSubmit()`);
     await waitFor(`[...document.querySelectorAll(".msg.me")].some(m=>m.textContent.includes("nausea normal"))`);

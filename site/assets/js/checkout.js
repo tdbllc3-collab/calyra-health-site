@@ -1,5 +1,5 @@
 /* Checkout: account → shipping → consent → place order. */
-(function () {
+API.ready.then(function () {
   const C = window.CONFIG, { $, $$, esc, money, setBusy, showError, formData } = window.UI;
   const cart = API.cart();
   if (!cart) { location.replace(API.lastIntake() ? "results.html" : "quiz.html"); return; }
@@ -54,7 +54,7 @@
     catch (err) { showError(f, err.userMessage || "Something went wrong. Please try again."); }
     setBusy(btn, false);
   });
-  $("#acct-switch").addEventListener("click", (e) => { e.preventDefault(); API.logout(); $("#f-ship").reset(); $("#sh-state").value = a.state || ""; unlock(); });
+  $("#acct-switch").addEventListener("click", async (e) => { e.preventDefault(); await API.logout(); $("#f-ship").reset(); $("#sh-state").value = a.state || ""; unlock(); });
 
   /* step 3: place order */
   $("#f-pay").addEventListener("submit", async (e) => {
@@ -69,4 +69,4 @@
       location.href = "order-confirmed.html?id=" + encodeURIComponent(o.id);
     } catch (err) { showError(f, err.userMessage || "Something went wrong. Please try again."); setBusy(btn, false); }
   });
-})();
+});
