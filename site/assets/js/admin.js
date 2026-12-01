@@ -68,7 +68,7 @@
   async function overview() {
     const s = await api("GET", "admin/stats");
     const total = Object.values(s.ordersByStatus).reduce((a, b) => a + b, 0) || 1;
-    const COL = { review: "#d69e2e", approved: "#14ab8b", shipped: "#3b6fd1", delivered: "#6b5bc7", refunded: "#c8553d", cancelled: "#9aa3b2" };
+    const COL = { review: "#ffcb56", approved: "#ff933e", shipped: "#73a5ca", delivered: "#2c5f86", refunded: "#b4382a", cancelled: "#9aa3b2" };
     const stat = (label, val, sub, hot) => `<div class="ad-card ad-stat${hot ? " hot" : ""}"><small>${label}</small><b>${val}</b><span>${sub}</span></div>`;
     view.innerHTML = head(`Good ${new Date().getHours() < 12 ? "morning" : new Date().getHours() < 18 ? "afternoon" : "evening"}, ${esc(me.first)}`, "Here's what needs attention today.") + `
       <div class="ad-grid">

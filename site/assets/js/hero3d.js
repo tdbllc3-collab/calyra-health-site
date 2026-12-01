@@ -31,7 +31,7 @@ async function init() {
 
   // lights on top of the environment: warm key, emerald rim
   const key = new THREE.DirectionalLight(0xfff4e8, 1.6); key.position.set(3, 5, 4); scene.add(key);
-  const rim = new THREE.DirectionalLight(0x8fe3c8, 1.1); rim.position.set(-4, 2.5, -3); scene.add(rim);
+  const rim = new THREE.DirectionalLight(0x9cc4e0, 1.1); rim.position.set(-4, 2.5, -3); scene.add(rim);
   const fill = new THREE.DirectionalLight(0xffffff, 0.35); fill.position.set(-3, 1, 4); scene.add(fill);
 
   const jar = new THREE.Group();
@@ -55,15 +55,15 @@ async function init() {
   label.position.y = 0.58; jar.add(label);
 
   // --- shoulder ring + cap
-  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.97, 0.97, 0.05, 96), new THREE.MeshStandardMaterial({ color: 0x16302f, roughness: 0.5 }));
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.97, 0.97, 0.05, 96), new THREE.MeshStandardMaterial({ color: 0x3a2616, roughness: 0.5 }));
   neck.position.y = 1.135; jar.add(neck);
   const capPts = [[0, 0], [1.03, 0], [1.045, 0.025], [1.045, 0.43], [1.03, 0.48], [0.99, 0.505], [0, 0.505]].map(([x, y]) => new THREE.Vector2(x, y));
   const cap = new THREE.Mesh(new THREE.LatheGeometry(capPts, 160), new THREE.MeshPhysicalMaterial({
-    color: 0x13757a, metalness: 0.5, roughness: 0.24, clearcoat: 1, clearcoatRoughness: 0.12,
+    color: 0xff9a48, metalness: 0.15, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.12,
   }));
   cap.position.y = 1.15; jar.add(cap);
   // fine ridges on the cap edge for realism
-  const ridges = new THREE.Mesh(new THREE.TorusGeometry(1.046, 0.006, 8, 160), new THREE.MeshStandardMaterial({ color: 0x0a4a4e, metalness: 0.6, roughness: 0.3 }));
+  const ridges = new THREE.Mesh(new THREE.TorusGeometry(1.046, 0.006, 8, 160), new THREE.MeshStandardMaterial({ color: 0xb8621c, metalness: 0.6, roughness: 0.3 }));
   ridges.rotation.x = Math.PI / 2; ridges.position.y = 1.36; jar.add(ridges);
 
   jar.position.y = -0.62;
@@ -73,7 +73,7 @@ async function init() {
   const podPts = [[0, 0], [1.78, 0], [1.82, 0.03], [1.84, 0.1], [1.84, 0.2], [1.8, 0.255], [1.74, 0.27], [0, 0.27]].map(([x, y]) => new THREE.Vector2(x, y));
   const podium = new THREE.Mesh(new THREE.LatheGeometry(podPts, 160), podMat);
   podium.position.y = -0.89; podium.scale.set(0.86, 1, 0.86); scene.add(podium);
-  const glowRing = new THREE.Mesh(new THREE.TorusGeometry(1.84, 0.012, 8, 200), new THREE.MeshBasicMaterial({ color: 0x14ab8b, transparent: true, opacity: 0.55 }));
+  const glowRing = new THREE.Mesh(new THREE.TorusGeometry(1.84, 0.012, 8, 200), new THREE.MeshBasicMaterial({ color: 0xff933e, transparent: true, opacity: 0.55 }));
   glowRing.rotation.x = Math.PI / 2; glowRing.position.y = -0.69; glowRing.scale.set(0.86, 0.86, 1); scene.add(glowRing);
 
   // --- soft contact shadow
@@ -133,7 +133,7 @@ async function labelTexture(arc, h, renderer) {
   const W = 2048, H = Math.round(W * h / arc);
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d");
-  const cx = W / 2, teal = "#0a3d4a";
+  const cx = W / 2, teal = "#1b3a52";
   g.textAlign = "center"; g.textBaseline = "alphabetic";
   const spaced = (text, y, font, color, track) => {
     g.font = font; g.fillStyle = color;
@@ -144,10 +144,10 @@ async function labelTexture(arc, h, renderer) {
     g.textAlign = "center";
   };
   spaced("CALYRA", H * 0.37, '500 190px "Fraunces", Georgia, serif', teal, 34);
-  g.fillStyle = "#c8553d"; g.fillRect(cx - 110, H * 0.45, 220, 7);
+  g.fillStyle = "#ff933e"; g.fillRect(cx - 110, H * 0.45, 220, 7);
   spaced("ANTI-AGING FORMULA", H * 0.61, '700 64px "DM Sans", Arial, sans-serif', teal, 13);
-  g.font = '500 62px "DM Sans", Arial, sans-serif'; g.fillStyle = "#2a5a64"; g.fillText("tretinoin · niacinamide", cx, H * 0.76);
-  spaced("Rx ONLY  ·  30 g", H * 0.93, '700 44px "DM Sans", Arial, sans-serif', "#2a5a64", 10);
+  g.font = '500 62px "DM Sans", Arial, sans-serif'; g.fillStyle = "#2c5f86"; g.fillText("tretinoin · niacinamide", cx, H * 0.76);
+  spaced("Rx ONLY  ·  30 g", H * 0.93, '700 44px "DM Sans", Arial, sans-serif', "#2c5f86", 10);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
@@ -158,7 +158,7 @@ function shadowTexture() {
   const c = document.createElement("canvas"); c.width = c.height = 256;
   const g = c.getContext("2d");
   const grd = g.createRadialGradient(128, 128, 10, 128, 128, 128);
-  grd.addColorStop(0, "rgba(19,36,92,.42)"); grd.addColorStop(0.45, "rgba(19,36,92,.16)"); grd.addColorStop(1, "rgba(19,36,92,0)");
+  grd.addColorStop(0, "rgba(27,58,82,.42)"); grd.addColorStop(0.45, "rgba(27,58,82,.16)"); grd.addColorStop(1, "rgba(27,58,82,0)");
   g.fillStyle = grd; g.fillRect(0, 0, 256, 256);
   return new THREE.CanvasTexture(c);
 }
